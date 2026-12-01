@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Profile Worksheet</title>
+<meta name="description" content="Write your LinkedIn headline, About and first post in ten minutes. From Nathan Okoye, powered by OCIDM.">
+<style>
+  /* Logo: nathan-okoye/public/images/logo.svg (same file as ~/.claude/assets/brand/nathan-okoye-monogram.svg), inlined unchanged.
+     Nathan Okoye brand tokens.
+     INK #050605, CREAM #f2ede0, EMERALD #34d399, EMERALD-DIM #1e7a5a: outputs/nathan-okoye/context/brand.md (Guideline 8.1 table).
+     White ground with ink type and a darker emerald for text on white: daily-posts/tools/series_image_white.py (ACCENT 24,140,102).
+     Monogram: ~/.claude/assets/brand/nathan-okoye-monogram.svg, inlined unchanged, on ink only. */
+  :root {
+    --ink: #050605;
+    --cream: #f2ede0;
+    --emerald: #34d399;
+    --emerald-dim: #1e7a5a;
+    --emerald-post: #188c66;
+    --page: #ffffff;
+    --grey: #4a4f4c;
+    --hair: #c9cfcc;
+    --soft: #f4f6f5;
+    --warn: #8a1c1c;
+    --head: "Anton", Impact, "Arial Narrow Bold", "Helvetica Neue Condensed", "Arial Black", sans-serif;
+    --body: "Space Grotesk", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .band { background: var(--ink); color: var(--cream); padding: 28px 0 30px; border-bottom: 6px solid var(--emerald); }
+  .brandline { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 15px; letter-spacing: .04em; }
+  .brandline svg { width: 200px; height: 40px; flex: 0 0 auto; margin-left: -50px; }
+  .brandline span { color: var(--cream); }
+  h1 {
+    font-family: var(--head); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(34px, 6vw, 54px); line-height: 1.04; letter-spacing: .005em;
+    margin: 18px 0 10px; color: var(--cream);
+  }
+  h1 .dot { color: var(--emerald); }
+  .band p { margin: 0 0 8px; font-size: 18px; color: var(--cream); max-width: 640px; }
+  .privacy { display: inline-block; margin-top: 8px; padding: 6px 12px; border: 2px solid var(--emerald); border-radius: 4px; font-weight: 600; font-size: 16px; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 4px; }
+  button {
+    font: 600 17px/1.2 var(--body); color: var(--page); background: var(--ink);
+    border: 2px solid var(--ink); border-radius: 6px; padding: 11px 16px; cursor: pointer; min-height: 46px;
+  }
+  button.ghost { background: var(--page); color: var(--ink); }
+  button:hover { background: var(--emerald-dim); border-color: var(--emerald-dim); color: #fff; }
+  :focus-visible { outline: 3px solid var(--emerald-dim); outline-offset: 3px; }
+  .status { min-height: 1.5em; font-size: 16px; font-weight: 600; color: var(--emerald-dim); margin: 6px 0 0; }
+
+  section.part { border-top: 1px solid var(--hair); margin-top: 34px; padding-top: 8px; }
+  h2 {
+    font-family: var(--head); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(28px, 4.6vw, 38px); line-height: 1.05; margin: 18px 0 6px;
+    display: flex; gap: 14px; align-items: baseline;
+  }
+  h2 .num { color: var(--emerald-dim); }
+  .why { margin: 0 0 6px; color: var(--grey); font-size: 17px; }
+  .formula { margin: 10px 0 4px; padding: 10px 14px; border-left: 5px solid var(--emerald); background: var(--soft); font-weight: 600; }
+
+  .field { margin: 18px 0 0; }
+  label { display: block; font-weight: 700; font-size: 18px; margin-bottom: 2px; }
+  .hint { display: block; font-weight: 400; font-size: 16px; color: var(--grey); margin-bottom: 6px; }
+  input[type=text], textarea {
+    width: 100%; font: 400 18px/1.45 var(--body); color: var(--ink); background: #fff;
+    border: 2px solid #6b726f; border-radius: 6px; padding: 11px 12px;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  input[type=text]:focus, textarea:focus { border-color: var(--ink); }
+
+  details.ex { margin: 18px 0 0; border: 2px solid var(--hair); border-radius: 6px; }
+  details.ex summary { cursor: pointer; padding: 10px 14px; font-weight: 700; font-size: 17px; list-style: none; }
+  details.ex summary::-webkit-details-marker { display: none; }
+  details.ex summary::before { content: "+ "; color: var(--emerald-dim); }
+  details.ex[open] summary::before { content: "\2212  "; }
+  .exbody { padding: 0 14px 12px; font-size: 16.5px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--emerald-dim); }
+  .exbody dl { margin: 6px 0 0; }
+  .exbody dt { font-weight: 700; margin-top: 8px; }
+  .exbody dd { margin: 0; }
+  .exbody .after { white-space: pre-wrap; margin-top: 8px; padding: 10px 12px; background: var(--soft); border-radius: 4px; }
+
+  .result { margin: 24px 0 0; padding: 16px; border: 3px solid var(--ink); border-radius: 8px; }
+  .result label { font-family: var(--head); font-weight: 400; text-transform: uppercase; font-size: 26px; letter-spacing: .01em; }
+  .result textarea { min-height: 120px; border-color: var(--ink); }
+  .result textarea.big { min-height: 260px; }
+  .count { font-weight: 700; font-size: 17px; margin: 8px 0 0; }
+  .count.over { color: var(--warn); }
+  .count.ok { color: var(--emerald-dim); }
+  .note { font-size: 16px; color: var(--grey); margin: 4px 0 0; }
+  .first60 { font-size: 16px; margin: 6px 0 0; }
+  .first60 mark { background: #d8f5e9; color: var(--ink); padding: 0 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .manual { font-size: 16px; color: var(--grey); margin: 6px 0 0; }
+
+  ul.check { list-style: none; padding: 0; margin: 10px 0 0; }
+  ul.check li { padding: 8px 0; border-bottom: 1px solid #e3e7e5; }
+  ul.check label { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; font-size: 18px; margin: 0; cursor: pointer; }
+  ul.check input { width: 24px; height: 24px; flex: 0 0 24px; margin: 2px 0 0; accent-color: var(--emerald-dim); }
+  .fivesec { margin-top: 12px; padding: 14px 16px; border: 3px solid var(--emerald); border-radius: 8px; }
+  .fivesec p { margin: 0; }
+
+  footer { margin: 44px 0 0; background: var(--ink); color: var(--cream); padding: 24px 0 30px; font-size: 17px; }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--cream); }
+  footer .small { font-size: 15px; color: #b3ac97; }
+
+
+  .cols { display: block; }
+  @media (min-width: 1100px) {
+    .wrap { max-width: 1440px; padding: 0 48px; }
+    .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+    .cols .result { position: sticky; top: 16px; margin-top: 18px; }
+    body { font-size: 20px; }
+    label { font-size: 20px; }
+    input[type=text], textarea { font-size: 20px; }
+    .result textarea { font-size: 21px; }
+    .count { font-size: 19px; }
+  }
+  #demo-banner { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: var(--emerald); color: var(--ink);
+    font-weight: 700; font-size: 20px; text-align: center; padding: 8px 16px; letter-spacing: .04em; }
+  body.demo #demo-banner { display: block; }
+  body.demo { padding-top: 44px; }
+  body.demo .cols .result { top: 60px; }
+
+  #printout { display: none; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    body { font-size: 17px; }
+    .tools button, .row button { flex: 1 1 100%; }
+  }
+
+  @media print {
+    @page { margin: 16mm 16mm; }
+    body { font-size: 12pt; background: #fff; }
+    .band, .tools, main, footer, .status { display: none !important; }
+    #printout { display: block; color: #000; font-family: var(--body); }
+    #printout h1 { color: #000; font-size: 24pt; margin: 0 0 4pt; }
+    #printout .from { font-size: 10pt; color: #333; margin: 0 0 14pt; border-bottom: 2pt solid var(--emerald-dim); padding-bottom: 6pt; }
+    #printout h2 { font-size: 15pt; margin: 14pt 0 4pt; display: block; color: #000; }
+    #printout .txt { white-space: pre-wrap; font-size: 12pt; line-height: 1.45; border-left: 3pt solid var(--emerald-dim); padding-left: 10pt; }
+    #printout .txt.empty { color: #666; font-style: italic; }
+    #printout .foot { margin-top: 18pt; font-size: 9.5pt; color: #333; }
+    #printout section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div id="demo-banner" role="note">Example, made up. Tessa Marlow and Larkfield Falls are invented.</div>
+
+<div class="band">
+  <div class="wrap">
+    <div class="brandline">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" width="200" height="40" role="img" aria-label="Nathan Okoye monogram" fill="none" stroke="#F0EBE3" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="miter">
+        <line x1="60" y1="6" x2="60" y2="34"/>
+        <line x1="82" y1="6" x2="82" y2="34"/>
+        <line x1="60" y1="6" x2="82" y2="34"/>
+        <circle cx="100" cy="20" r="2.5" fill="#F0EBE3" stroke="none"/>
+        <circle cx="128" cy="20" r="13"/>
+      </svg>
+      <span>From Nathan Okoye, powered by OCIDM</span>
+    </div>
+    <h1>Your LinkedIn headline and About, in ten minutes<span class="dot">.</span></h1>
+    <p>Fill in the boxes in your client's words, not your industry's. Your headline, About and first post build themselves below each part. Change them by hand if you like, then copy them into LinkedIn.</p>
+    <p class="privacy">Your answers stay on this device. Nothing is sent to us.</p>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+  <div class="tools" role="group" aria-label="Save your work">
+    <button type="button" id="btn-download">Download my answers</button>
+    <button type="button" id="btn-print" class="ghost">Print or save as PDF</button>
+    <button type="button" id="btn-clear" class="ghost">Start over</button>
+  </div>
+  <p class="status" id="status-top" role="status" aria-live="polite"></p>
+
+  <!-- 1. HEADLINE -->
+  <section class="part" aria-labelledby="h-headline">
+    <h2 id="h-headline"><span class="num">01</span> Your headline</h2>
+    <p class="why">The line under your name. It shows in search results, so it's often the first thing a stranger reads. Your title still goes in. It just goes last.</p>
+    <p class="formula">Who you help + their problem, the way they say it + what you do about it + your role, last</p>
+
+    <div class="cols">
+    <div class="inputs">
+    <div class="field">
+      <label for="h_who">Who you help</label>
+      <span class="hint" id="h_who_h">In plain words. For example: people selling the family home in your town.</span>
+      <input type="text" id="h_who" data-key="h_who" aria-describedby="h_who_h" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="h_problem">Their problem, the way they say it</label>
+      <span class="hint" id="h_problem_h">The words a client would use, not your industry's.</span>
+      <input type="text" id="h_problem" data-key="h_problem" aria-describedby="h_problem_h" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="h_diff">What you do about it, or how you're different</label>
+      <span class="hint" id="h_diff_h">One thing you actually do.</span>
+      <input type="text" id="h_diff" data-key="h_diff" aria-describedby="h_diff_h" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="h_role">Your role and business</label>
+      <span class="hint" id="h_role_h">This goes last.</span>
+      <input type="text" id="h_role" data-key="h_role" aria-describedby="h_role_h" autocomplete="off">
+    </div>
+
+    <details class="ex">
+      <summary>Show example</summary>
+      <div class="exbody">
+        <span class="tag">Example, made up</span>
+        <dl>
+          <dt>Before</dt><dd>Sales Representative at Larkfield Realty | REALTOR | Top Producer | Buying | Selling | Investing | Luxury Homes</dd>
+          <dt>Who she helps</dt><dd>Selling your family home in Larkfield Falls?</dd>
+          <dt>Their problem</dt><dd>Three agents, three prices.</dd>
+          <dt>What she does</dt><dd>I'll show you how I get to mine.</dd>
+          <dt>Role, last</dt><dd>Realtor, Larkfield Realty</dd>
+        </dl>
+        <div class="after">Selling your family home in Larkfield Falls? Three agents, three prices. I'll show you how I get to mine. Realtor, Larkfield Realty</div>
+        <p class="note">Nonprofit, made up: Families in Northgate who run short before payday get groceries from us, no questions asked. Executive Director, Northgate Family Pantry</p>
+        <p class="note">Consultant, made up: For owners whose sales went flat and who can't say why. I find the gap and write the plan. Sales consultant, Halden Advisory</p>
+      </div>
+    </details>
+
+    </div>
+    <div class="result">
+      <label for="out_headline">Your headline</label>
+      <textarea id="out_headline" data-out="headline" aria-describedby="cnt_headline first60 man_headline"></textarea>
+      <p class="count" id="cnt_headline" aria-live="polite"></p>
+      <p class="note">Guides say the headline box stops at about 220 characters. LinkedIn's own box shows the real count. Aim for 100 to 140.</p>
+      <p class="first60" id="first60"></p>
+      <p class="manual" id="man_headline"></p>
+      <div class="row">
+        <button type="button" data-copy="out_headline">Copy my headline</button>
+        <button type="button" class="ghost" data-rebuild="headline">Rebuild from my answers</button>
+      </div>
+      <p class="status" id="status-headline" role="status" aria-live="polite"></p>
+    </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT -->
+  <section class="part" aria-labelledby="h-about">
+    <h2 id="h-about"><span class="num">02</span> Your About section</h2>
+    <p class="why">Your splash page. Write it for the person who hires or funds you, not for people in your field. It answers four questions, in order: who is it for, what problem, why believe you, what next.</p>
+
+    <div class="cols">
+    <div class="inputs">
+    <div class="field">
+      <label for="a_first">First two or three lines: who is it for, and what's going wrong for them?</label>
+      <span class="hint" id="a_first_h">Only these lines show before "more". Not your title, not your years.</span>
+      <textarea id="a_first" data-key="a_first" aria-describedby="a_first_h"></textarea>
+    </div>
+    <div class="field">
+      <label for="a_proof">Why should they believe you?</label>
+      <span class="hint" id="a_proof_h">One or two specifics: what you do, how you do it differently, and one proof you're allowed to share. Cut "passionate", "results-driven" and "dedicated".</span>
+      <textarea id="a_proof" data-key="a_proof" aria-describedby="a_proof_h"></textarea>
+    </div>
+    <div class="field">
+      <label for="a_me">Who you are, in the first person</label>
+      <span class="hint" id="a_me_h">Short, the way you'd say it across a kitchen table.</span>
+      <textarea id="a_me" data-key="a_me" aria-describedby="a_me_h"></textarea>
+    </div>
+    <div class="field">
+      <label for="a_next">One next step</label>
+      <span class="hint" id="a_next_h">Just one. For example: send me a message.</span>
+      <input type="text" id="a_next" data-key="a_next" aria-describedby="a_next_h" autocomplete="off">
+    </div>
+
+    <details class="ex">
+      <summary>Show example</summary>
+      <div class="exbody">
+        <span class="tag">Example, made up</span>
+        <dl>
+          <dt>Before</dt><dd>Experienced, dedicated and passionate REALTOR with over a decade in the industry. Top producer. Specializing in residential, investment and luxury properties. Contact me for all your real estate needs.</dd>
+        </dl>
+        <div class="after">Three agents will give you three different prices for your home. I'll show you how I get to mine, so you can choose with your eyes open.
+
+Before we talk price, I put the last three sales on your street side by side and walk you through what made each one sell for what it did. My past sellers' reviews are on my Google profile.
+
+I'm a Realtor in Larkfield Falls. Most of the people I work with are selling a home they raised their family in, and they want to know the number is fair before they sign anything.
+
+Thinking about selling in the next year? Send me a message and I'll put your street's last three sales in front of you.</div>
+        <p class="note">Nonprofit, made up, first lines: When a family in Northgate runs short before payday, they can pick up groceries from us that week, no forms and no questions.</p>
+        <p class="note">Consultant, made up, first lines: Business owners call me when sales are flat and they can't say why. I find the gap and write the plan.</p>
+      </div>
+    </details>
+
+    </div>
+    <div class="result">
+      <label for="out_about">Your About</label>
+      <textarea id="out_about" class="big" data-out="about" aria-describedby="cnt_about man_about"></textarea>
+      <p class="count" id="cnt_about" aria-live="polite"></p>
+      <p class="note">LinkedIn's About box allows 2,600 characters. A good one runs a lot shorter.</p>
+      <p class="manual" id="man_about"></p>
+      <div class="row">
+        <button type="button" data-copy="out_about">Copy my About</button>
+        <button type="button" class="ghost" data-rebuild="about">Rebuild from my answers</button>
+      </div>
+      <p class="status" id="status-about" role="status" aria-live="polite"></p>
+    </div>
+    </div>
+  </section>
+
+  <!-- 3. POST -->
+  <section class="part" aria-labelledby="h-post">
+    <h2 id="h-post"><span class="num">03</span> Your first post</h2>
+    <p class="why">Once your profile makes sense, a post gives people a reason to go and read it. Only the first few lines show before "see more", so the first line has to work on its own.</p>
+    <p class="formula">Hook line + one real example from your own work + the one lesson + one question</p>
+
+    <div class="cols">
+    <div class="inputs">
+    <div class="field">
+      <label for="p_hook">Hook line</label>
+      <span class="hint" id="p_hook_h">Makes sense on its own, before "see more". Keep it short.</span>
+      <input type="text" id="p_hook" data-key="p_hook" aria-describedby="p_hook_h" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="p_story">One real example from your own week</label>
+      <span class="hint" id="p_story_h">It has to be real. No names. If you don't have one yet, write down a question a client asked you, word for word.</span>
+      <textarea id="p_story" data-key="p_story" aria-describedby="p_story_h"></textarea>
+    </div>
+    <div class="field">
+      <label for="p_lesson">The one lesson it taught you</label>
+      <input type="text" id="p_lesson" data-key="p_lesson" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="p_question">One question for the reader</label>
+      <input type="text" id="p_question" data-key="p_question" autocomplete="off">
+    </div>
+
+    <details class="ex">
+      <summary>Show example</summary>
+      <div class="exbody">
+        <span class="tag">Example, made up</span>
+        <dl>
+          <dt>Before</dt><dd>Just listed. Beautiful 3 bed, 2 bath in a great neighbourhood. DM me for details.</dd>
+        </dl>
+        <div class="after">Two sellers on the same street asked me the same question last month.
+
+Both wanted to know why the house three doors down sold for more.
+
+One had a new roof. The other had a finished basement. Neither showed up in the listing photos.
+
+Your price isn't a guess, and it isn't what the neighbour heard. It's the street's last few sales, read properly.
+
+If you sold this year, did anyone show you how they got to your price?</div>
+        <p class="note">This story is made up to show the shape. Yours has to be real.</p>
+      </div>
+    </details>
+
+    </div>
+    <div class="result">
+      <label for="out_post">Your post</label>
+      <textarea id="out_post" class="big" data-out="post" aria-describedby="cnt_post cnt_hook man_post"></textarea>
+      <p class="count" id="cnt_post" aria-live="polite"></p>
+      <p class="count" id="cnt_hook" aria-live="polite"></p>
+      <p class="note">LinkedIn posts can run up to 3,000 characters. Guides say only about the first 140 characters show on a phone before "see more".</p>
+      <p class="manual" id="man_post"></p>
+      <div class="row">
+        <button type="button" data-copy="out_post">Copy my post</button>
+        <button type="button" class="ghost" data-rebuild="post">Rebuild from my answers</button>
+      </div>
+      <p class="status" id="status-post" role="status" aria-live="polite"></p>
+    </div>
+    </div>
+  </section>
+
+  <!-- 4. TEST AND CHECKLIST -->
+  <section class="part" aria-labelledby="h-test">
+    <h2 id="h-test"><span class="num">04</span> The five-second test</h2>
+    <div class="fivesec">
+      <p>Show your headline and the first lines of your About to someone outside your field. Can they say who you help in five seconds? If not, rewrite the first lines.</p>
+    </div>
+    <ul class="check">
+      <li><label><input type="checkbox" data-check="c1"> Someone outside my field could say who I help in five seconds</label></li>
+      <li><label><input type="checkbox" data-check="c2"> My headline starts with who I help, not my job title</label></li>
+      <li><label><input type="checkbox" data-check="c3"> My title is still there, at the end</label></li>
+      <li><label><input type="checkbox" data-check="c4"> No list of words with lines between them</label></li>
+      <li><label><input type="checkbox" data-check="c5"> My About answers: who is it for, what problem, why believe me, what next</label></li>
+      <li><label><input type="checkbox" data-check="c6"> I cut "passionate", "results-driven" and "dedicated"</label></li>
+      <li><label><input type="checkbox" data-check="c7"> It's in the first person, in short paragraphs</label></li>
+      <li><label><input type="checkbox" data-check="c8"> There's one next step, not three</label></li>
+      <li><label><input type="checkbox" data-check="c9"> I read both on my phone</label></li>
+      <li><label><input type="checkbox" data-check="c10"> My post's story is real and from my own work</label></li>
+    </ul>
+  </section>
+
+  <div class="tools" role="group" aria-label="Save your work">
+    <button type="button" id="btn-download-2">Download my answers</button>
+    <button type="button" id="btn-print-2" class="ghost">Print or save as PDF</button>
+  </div>
+  <p class="status" id="status-bottom" role="status" aria-live="polite"></p>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>From Nathan Okoye, powered by OCIDM</strong></p>
+    <p>ocidm.io</p>
+    <p>Book a scoping call: [booking link]</p>
+    <p class="small">The examples on this page are made up. Your answers stay on this device. Nothing is sent to us.</p>
+  </div>
+</footer>
+
+<div id="printout" aria-hidden="true">
+  <h1>My LinkedIn headline, About and first post</h1>
+  <p class="from">From Nathan Okoye, powered by OCIDM</p>
+  <section><h2>Headline</h2><div class="txt" id="pr_headline"></div></section>
+  <section><h2>About</h2><div class="txt" id="pr_about"></div></section>
+  <section><h2>First post</h2><div class="txt" id="pr_post"></div></section>
+  <p class="foot">From Nathan Okoye, powered by OCIDM. ocidm.io</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var STORE = "nok-linkedin-worksheet-v1";
+  var LIMITS = { headline: 220, about: 2600, post: 3000 };
+  var state = { fields: {}, outs: {}, manual: {}, checks: {} };
+  var DEMO = /[?&]demo=1(&|$)/.test(window.location.search);
+
+  function $(id) { return document.getElementById(id); }
+
+  function load() {
+    if (DEMO) return;
+    try {
+      var raw = window.localStorage.getItem(STORE);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && typeof s === "object") {
+          state.fields = s.fields || {};
+          state.outs = s.outs || {};
+          state.manual = s.manual || {};
+          state.checks = s.checks || {};
+        }
+      }
+    } catch (e) { /* storage blocked: the page still works, it just won't remember */ }
+  }
+  function save() {
+    if (DEMO) return;
+    try { window.localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function clean(s) { return (s || "").replace(/\s+$/g, "").replace(/^\s+/g, ""); }
+  function sentence(s) {
+    s = clean(s).replace(/\s+/g, " ");
+    if (!s) return "";
+    return /[.?!:,]$/.test(s) ? s : s + ".";
+  }
+  function para(s) {
+    s = clean(s);
+    if (!s) return "";
+    return /[.?!:]$/.test(s) ? s : s + ".";
+  }
+  function f(k) { return state.fields[k] || ""; }
+
+  var builders = {
+    headline: function () {
+      var role = clean(f("h_role")).replace(/\s+/g, " ");
+      var parts = [sentence(f("h_who")), sentence(f("h_problem")), sentence(f("h_diff"))].filter(Boolean);
+      if (role) parts.push(role);
+      return parts.join(" ");
+    },
+    about: function () {
+      return [para(f("a_first")), para(f("a_proof")), para(f("a_me")), para(f("a_next"))].filter(Boolean).join("\n\n");
+    },
+    post: function () {
+      var q = clean(f("p_question"));
+      if (q && !/[?.!]$/.test(q)) q = q + "?";
+      return [para(f("p_hook")), para(f("p_story")), para(f("p_lesson")), q].filter(Boolean).join("\n\n");
+    }
+  };
+
+  function num(n) { return n.toLocaleString("en-CA"); }
+
+  function updateCount(kind) {
+    var text = $("out_" + kind).value;
+    var n = text.length, lim = LIMITS[kind];
+    var el = $("cnt_" + kind);
+    var labelLim = kind === "headline" ? "about " + num(lim) : num(lim);
+    if (n === 0) {
+      el.textContent = "0 characters so far. The limit is " + labelLim + ".";
+      el.className = "count";
+    } else if (n > lim) {
+      el.textContent = num(n) + " characters. That's " + num(n - lim) + " character" + (n - lim === 1 ? "" : "s") + " over the limit of " + labelLim + ".";
+      el.className = "count over";
+    } else {
+      el.textContent = num(n) + " of " + labelLim + " characters. " + num(lim - n) + " left.";
+      el.className = "count ok";
+    }
+    if (kind === "headline") {
+      var fp = $("first60");
+      fp.textContent = "";
+      if (n) {
+        fp.appendChild(document.createTextNode("What may show first (60 characters): "));
+        var m = document.createElement("mark");
+        m.textContent = text.slice(0, 60);
+        fp.appendChild(m);
+        if (n > 60) fp.appendChild(document.createTextNode(" ..."));
+      }
+    }
+    if (kind === "post") {
+      var hook = text.split("\n")[0] || "";
+      var h = $("cnt_hook");
+      if (!hook) { h.textContent = ""; h.className = "count"; }
+      else if (hook.length > 140) {
+        h.textContent = "First line: " + hook.length + " characters, " + (hook.length - 140) + " over about 140. It may be cut off on a phone.";
+        h.className = "count over";
+      } else {
+        h.textContent = "First line: " + hook.length + " characters. Short enough to show on a phone.";
+        h.className = "count ok";
+      }
+    }
+    $("pr_" + kind).textContent = text || "(not written yet)";
+    $("pr_" + kind).className = text ? "txt" : "txt empty";
+  }
+
+  function setManualNote(kind) {
+    $("man_" + kind).textContent = state.manual[kind]
+      ? "You've edited this by hand, so it won't change when you change your answers. Press Rebuild from my answers to start it again from your answers."
+      : "This builds itself from your answers. You can also type in it.";
+  }
+
+  function rebuild(kind, force) {
+    if (force) state.manual[kind] = false;
+    if (!state.manual[kind]) {
+      var v = builders[kind]();
+      $("out_" + kind).value = v;
+      state.outs[kind] = v;
+    }
+    setManualNote(kind);
+    updateCount(kind);
+  }
+  var kindOf = { h_: "headline", a_: "about", p_: "post" };
+
+  function say(id, msg) {
+    var el = $(id); if (!el) return;
+    el.textContent = msg;
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.textContent = ""; }, 6000);
+  }
+
+  function copyText(textarea, statusId, what) {
+    var text = textarea.value;
+    if (!text) { say(statusId, "There's nothing to copy yet. Fill in the boxes first."); return; }
+    function fallback() {
+      textarea.focus();
+      textarea.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      say(statusId, ok ? "Copied your " + what + ". Paste it into LinkedIn."
+                       : "Your " + what + " is selected. Press Ctrl+C (or Cmd+C on a Mac) to copy it.");
+    }
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () {
+          say(statusId, "Copied your " + what + ". Paste it into LinkedIn.");
+        }, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  }
+
+  var labels = {
+    h_who: "Who you help", h_problem: "Their problem, the way they say it", h_diff: "What you do about it, or how you're different", h_role: "Your role and business",
+    a_first: "First two or three lines", a_proof: "Why should they believe you", a_me: "Who you are, in the first person", a_next: "One next step",
+    p_hook: "Hook line", p_story: "One real example from your own week", p_lesson: "The one lesson", p_question: "One question for the reader"
+  };
+
+  function download(statusId) {
+    var L = [];
+    L.push("MY LINKEDIN HEADLINE, ABOUT AND FIRST POST");
+    L.push("From Nathan Okoye, powered by OCIDM (ocidm.io)");
+    L.push("Saved " + new Date().toLocaleDateString("en-CA"));
+    L.push("");
+    [["HEADLINE", "headline"], ["ABOUT", "about"], ["FIRST POST", "post"]].forEach(function (p) {
+      L.push("=== " + p[0] + " ===");
+      L.push($("out_" + p[1]).value || "(not written yet)");
+      L.push("");
+    });
+    L.push("=== MY ANSWERS ===");
+    Object.keys(labels).forEach(function (k) {
+      L.push(labels[k] + ":");
+      L.push(f(k) || "(blank)");
+      L.push("");
+    });
+    L.push("=== CHECKLIST ===");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function (c) {
+      L.push((c.checked ? "[x] " : "[ ] ") + clean(c.parentNode.textContent));
+    });
+    var text = L.join("\n").replace(/\r?\n/g, "\r\n");
+    try {
+      var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "my-linkedin-headline-about-and-post.txt";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+      say(statusId, "Downloaded my-linkedin-headline-about-and-post.txt. Check your Downloads folder.");
+    } catch (e) {
+      say(statusId, "Your browser blocked the download. Use Print or save as PDF instead.");
+    }
+  }
+
+
+  /* Demo mode for recording (?demo=1): press ] to type the made-up example into the next box.
+     Nothing is read from or saved to this device in demo mode. */
+  var DEMO_STEPS = [
+    ["h_who", "Selling your family home in Larkfield Falls?"],
+    ["h_problem", "Three agents, three prices."],
+    ["h_diff", "I'll show you how I get to mine."],
+    ["h_role", "Realtor, Larkfield Realty"],
+    ["a_first", "Three agents will give you three different prices for your home. I'll show you how I get to mine, so you can choose with your eyes open."],
+    ["a_proof", "Before we talk price, I put the last three sales on your street side by side and walk you through what made each one sell for what it did. My past sellers' reviews are on my Google profile."],
+    ["a_me", "I'm a Realtor in Larkfield Falls. Most of the people I work with are selling a home they raised their family in, and they want to know the number is fair before they sign anything."],
+    ["a_next", "Thinking about selling in the next year? Send me a message and I'll put your street's last three sales in front of you."],
+    ["p_hook", "Two sellers on the same street asked me the same question last month."],
+    ["p_story", "Both wanted to know why the house three doors down sold for more.\n\nOne had a new roof. The other had a finished basement. Neither showed up in the listing photos."],
+    ["p_lesson", "Your price isn't a guess, and it isn't what the neighbour heard. It's the street's last few sales, read properly."],
+    ["p_question", "If you sold this year, did anyone show you how they got to your price?"]
+  ];
+  var demoIndex = 0, demoTimer = null, demoFinish = null;
+  function demoStep() {
+    if (demoFinish) { demoFinish(); return; }
+    if (demoIndex >= DEMO_STEPS.length) {
+      $("demo-banner").textContent = "Example, made up. Finished: every box is filled.";
+      return;
+    }
+    var step = DEMO_STEPS[demoIndex++];
+    var el = $(step[0]), text = step[1], i = 0;
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+    el.focus({ preventScroll: true });
+    el.value = "";
+    function put(v) { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); }
+    demoFinish = function () { clearInterval(demoTimer); put(text); demoFinish = null; };
+    demoTimer = setInterval(function () {
+      i += 1;
+      put(text.slice(0, i));
+      if (i >= text.length) { clearInterval(demoTimer); demoFinish = null; }
+    }, 38);
+  }
+  function initDemo() {
+    if (!DEMO) return;
+    document.body.classList.add("demo");
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "]") { e.preventDefault(); demoStep(); }
+    });
+  }
+
+  function init() {
+    load();
+    initDemo();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-key]"), function (el) {
+      var k = el.getAttribute("data-key");
+      if (state.fields[k]) el.value = state.fields[k];
+      el.addEventListener("input", function () {
+        state.fields[k] = el.value;
+        rebuild(kindOf[k.slice(0, 2)], false);
+        save();
+      });
+    });
+    ["headline", "about", "post"].forEach(function (kind) {
+      var out = $("out_" + kind);
+      if (state.manual[kind] && typeof state.outs[kind] === "string") out.value = state.outs[kind];
+      else rebuild(kind, false);
+      setManualNote(kind);
+      updateCount(kind);
+      out.addEventListener("input", function () {
+        state.manual[kind] = true;
+        state.outs[kind] = out.value;
+        setManualNote(kind);
+        updateCount(kind);
+        save();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function (c) {
+      var k = c.getAttribute("data-check");
+      c.checked = !!state.checks[k];
+      c.addEventListener("change", function () { state.checks[k] = c.checked; save(); });
+    });
+    var whatName = { out_headline: "headline", out_about: "About", out_post: "post" };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-copy");
+        copyText($(id), "status-" + id.slice(4), whatName[id]);
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-rebuild]"), function (b) {
+      b.addEventListener("click", function () {
+        var kind = b.getAttribute("data-rebuild");
+        rebuild(kind, true); save();
+        say("status-" + kind, "Rebuilt from your answers.");
+      });
+    });
+    $("btn-download").addEventListener("click", function () { download("status-top"); });
+    $("btn-download-2").addEventListener("click", function () { download("status-bottom"); });
+    function doPrint() { ["headline", "about", "post"].forEach(updateCount); window.print(); }
+    $("btn-print").addEventListener("click", doPrint);
+    $("btn-print-2").addEventListener("click", doPrint);
+    $("btn-clear").addEventListener("click", function () {
+      if (!window.confirm("Clear every box on this page? This can't be undone.")) return;
+      state = { fields: {}, outs: {}, manual: {}, checks: {} };
+      try { window.localStorage.removeItem(STORE); } catch (e) {}
+      Array.prototype.forEach.call(document.querySelectorAll("[data-key]"), function (el) { el.value = ""; });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function (c) { c.checked = false; });
+      ["headline", "about", "post"].forEach(function (k) { rebuild(k, true); });
+      save();
+      say("status-top", "Cleared. Every box is empty again.");
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+</body>
+</html>
