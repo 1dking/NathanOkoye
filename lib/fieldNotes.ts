@@ -32,7 +32,7 @@ export const FIELD_NOTES: FieldNote[] = [
       "Leadership tells you the vision. Staff tell you the operational reality. Customers tell you the experience. Then you lay the three transcripts side by side, and the findings are not in any one of them. The findings are in the gaps between them.",
       "When leadership says premium and customers say convenient, that gap is the strategy problem. When staff describe a workaround that leadership doesn't know exists, that gap is the strategy problem. No workshop surfaces these, because no single room contains them.",
       "If you've hired a consultant who spent two days with your leadership team, produced a deck everyone agreed with, and left, and nothing has changed since, the workshop wasn't your problem. The room was.",
-      "This is the method behind Authority Architect, the diagnostic I run at OCIDM. Three sets of interviews, run separately, compared honestly. The organization usually already contains the answer. It has just never been in one document before.",
+      "This is the method behind the diagnostic work I did at OCIDM. Three sets of interviews, run separately, compared honestly. The organization usually already contains the answer. It has just never been in one document before.",
     ],
   },
   {

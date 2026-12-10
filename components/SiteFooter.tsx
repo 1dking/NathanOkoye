@@ -8,7 +8,7 @@ export default function SiteFooter() {
         <div className="footer-grid">
           <div>
             <p className="footer-brand">Nathan Okoye</p>
-            <p className="footer-tagline">Strategist, Authority Architect</p>
+            <p className="footer-tagline">I teach social media and ads that work</p>
           </div>
           <div>
             <p className="footer-heading">Site</p>

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About Nathan Okoye",
   description:
-    "Strategist. Fifteen years of practice. Author of the writing on this site. Nathan Okoye runs Authority Architect at OCIDM, a diagnostic engagement for established organizations whose growth has stalled.",
+    "I teach business owners how to make social media and ads work. If you'd rather have it done for you, that's what we do at OCIDM.",
 };
 
 export default function AboutPage() {
@@ -18,7 +18,7 @@ export default function AboutPage() {
               <p className="eyebrow hero-eyebrow">About</p>
               <h1 className="hero-h1 text-balance">About Nathan Okoye</h1>
               <p className="hero-sub">
-                Strategist. Fifteen years of practice. Author of the writing on this site.
+                I teach business owners how to make social media and ads work. Fifteen years of practice.
               </p>
             </div>
             <div className="portrait-frame">
@@ -80,9 +80,9 @@ export default function AboutPage() {
             <h2 className="text-balance">What fifteen years actually looks like.</h2>
           </header>
           <div className="prose stack">
-            <p>I am a strategist based in Canada. I run OCIDM, the practice through which my team delivers strategy and digital systems for clients who want the work done properly. The thinking I publish on this site is the same thinking underneath every client engagement.</p>
+            <p>I teach business owners how to make social media and ads work. I also run OCIDM, where my team does it for clients who would rather have it done for them. The thinking I publish on this site is the same thinking underneath every client engagement.</p>
             <p>My work sits at the intersection of strategy, positioning, content systems, and community building. I do not separate these things because they are not separate. A brand without a content system is a logo and a tagline. A content system without strategy is noise. A community without both is just an audience that doesn&apos;t know why it showed up.</p>
-            <p>The practice has run across philanthropy, education, arts, and civic sectors. A philanthropic advisor whose clients raised $135M+ after repositioning. A vocal arts festival that sold out for the first time in fifteen years. A civic cultural initiative built from nothing to 15,000 attendees. An education founder about to close who instead made $39,378 in five months.</p>
+            <p>The practice has run across philanthropy, education, arts, and civic sectors. A philanthropic advisor whose clients raised $135M+ after repositioning. A festival that sold out for the first time in fifteen years. A festival that drew 15,000 people. A product launch that brought in $39,378.53 in about five months.</p>
             <p>None of those results came from tactics. They came from starting in the right place, with the right question, every time.</p>
             <p>Outside the work, I am a father. The fear of not being able to provide for my kids was one of the early engines that kept me pushing through the years when nothing was working. That same clarity about what actually matters is what keeps the work honest now.</p>
           </div>
@@ -108,9 +108,9 @@ export default function AboutPage() {
       <section className="cta-banner">
         <div className="container">
           <p className="eyebrow eyebrow-plain" style={{ display: 'block', textAlign: 'center', marginBottom: '1.25rem' }}>What I run</p>
-          <h2 className="text-balance">Authority Architect, at OCIDM.</h2>
-          <p>I run Authority Architect at OCIDM, a diagnostic engagement for established organizations whose growth has stalled.</p>
-          <p>The full practice lives at ocidm.io. This site is where I write about the thinking behind it.</p>
+          <h2 className="text-balance">Done for you, at OCIDM.</h2>
+          <p>If you&apos;d rather have it done for you, that&apos;s what we do at OCIDM.</p>
+          <p>The full practice lives at ocidm.io. This site is where I teach.</p>
           <div className="cta-row">
             <a href="#" data-arivio-widget="open" className="btn btn-primary btn-lg">Work with me</a>
           </div>

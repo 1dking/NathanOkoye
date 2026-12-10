@@ -18,18 +18,18 @@ const framePath = (i: number) =>
 const PILLARS = [
   {
     index: "01",
-    title: "The Diagnostic",
-    desc: "I run Authority Architect at OCIDM, a diagnostic engagement for established organizations whose growth has plateaued despite consistent marketing spend.",
+    title: "The Method",
+    desc: "I teach business owners how to make social media and ads work. I call the method CORE.",
   },
   {
     index: "02",
-    title: "The Method",
-    desc: "The method interviews leadership, staff, and customers separately, because those three views of an organization almost never match, and the gap between them is where growth dies.",
+    title: "Their Words",
+    desc: "Find out what your client is interested in, what they can't stand and how they put it. Then say it back to them in their words.",
   },
   {
     index: "03",
-    title: "The Sectors",
-    desc: "Cultural institutions. Philanthropic practices. Civic groups. Established professional services. Fifteen years of practice, across philanthropy, education, arts, and civic sectors.",
+    title: "Done For You",
+    desc: "If you'd rather have it done for you, that's what we do at OCIDM.",
   },
 ];
 
@@ -45,13 +45,13 @@ const STATS = [
     prefix: "",
     value: 15,
     suffix: " years",
-    label: "SING! Toronto Vocal Arts Festival had never sold out. After repositioning, it did.",
+    label: "A festival that hadn't sold out in fifteen years sold out",
   },
   {
     prefix: "",
     value: 15000,
     suffix: "",
-    label: "Caribana Ignite attendees, organizer-reported, for a civic initiative built from nothing",
+    label: "People at a festival we marketed, organizer-reported",
   },
 ];
 
@@ -406,13 +406,13 @@ export default function CinematicHome() {
             SCROLL DOWN
           </div>
           <div className="cin-hero-content">
-            <span className="cin-hero-eyebrow">Strategist · Authority Architect</span>
+            <span className="cin-hero-eyebrow">Social media and ads that work</span>
             <HeroName />
             <p className="cin-hero-sub">
-              Most organizations that stall aren&apos;t broken.{" "}
-              <strong>They&apos;re aimed wrong.</strong>
+              Your social media isn&apos;t working.{" "}
+              <strong>Let me tell you why.</strong>
               <br />
-              I write about why, and I run the diagnostic that finds where.
+              I teach business owners how to make social media and ads work.
             </p>
             <div className="cin-btn-row cin-hero-ctas">
               <Link href="/writing" className="cin-btn cin-btn-solid">
@@ -461,17 +461,16 @@ export default function CinematicHome() {
         <div className="cin-argue-inner">
           <span className="cin-kicker cin-argue-line">What I&apos;m known for arguing</span>
           <h2 className="cin-argue-heading cin-argue-line">
-            Most strategy work never leaves <em>the boardroom.</em>
+            Social media is your <em>reputation department.</em>
           </h2>
           <p className="cin-argue-copy cin-argue-line">
-            The people in the room where positioning gets decided are the ones who can&apos;t see
-            the problem, because they&apos;re inside it. That&apos;s the through-line of everything
-            I write.
+            You post every day and nothing&apos;s happening. That&apos;s because you&apos;re posting
+            for yourself and the people in your field. You&apos;re not speaking in the language of
+            the person you want to do business with.
           </p>
           <p className="cin-argue-copy cin-argue-line">
-            If you&apos;ve hired a consultant who spent two days with your leadership team, produced
-            a slide deck everyone agreed with, and left, and nothing has changed since, the workshop
-            wasn&apos;t your problem. The room was.
+            Posting without knowing your client is like running on a treadmill or in roller skates.
+            Lots of energy, same spot, getting nowhere.
           </p>
         </div>
       </section>

@@ -47,10 +47,10 @@ export default function FieldNotePage({ params }: Props) {
 
       <section className="cta-banner">
         <div className="container">
-          <h2 className="text-balance">This is the thinking behind the diagnostic.</h2>
+          <h2 className="text-balance">This is the thinking behind the work.</h2>
           <p>
-            I run Authority Architect at OCIDM, a diagnostic engagement for established organizations
-            whose growth has stalled despite consistent effort.
+            I teach business owners how to make social media and ads work. If you&apos;d rather have
+            it done for you, that&apos;s what we do at OCIDM.
           </p>
           <div className="cta-row">
             <a href="#" data-arivio-widget="open" className="btn btn-primary btn-lg">

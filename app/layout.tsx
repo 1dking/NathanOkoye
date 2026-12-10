@@ -24,11 +24,11 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: "Nathan Okoye | Strategist",
+    default: "Nathan Okoye | Social media and ads that work",
     template: "%s | Nathan Okoye",
   },
   description:
-    "Nathan Okoye. Strategist. Writing on why most strategy consultants never leave the boardroom, and what happens when they do.",
+    "Nathan Okoye teaches business owners how to make social media and ads work. If you'd rather have it done for you, that's what we do at OCIDM.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
