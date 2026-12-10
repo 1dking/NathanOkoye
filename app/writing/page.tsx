@@ -6,7 +6,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 export const metadata: Metadata = {
   title: "Field Notes",
   description:
-    "Writing on strategy, positioning, and why most consultants never leave the boardroom. New pieces published as they are written, not on a schedule.",
+    "Writing on making social media and ads work, in your client's words. New pieces published as they are written, not on a schedule.",
 };
 
 export default function WritingPage() {
@@ -19,7 +19,7 @@ export default function WritingPage() {
           <p className="eyebrow hero-eyebrow">Writing</p>
           <h1 className="hero-h1 text-balance">Field Notes</h1>
           <p className="hero-sub">
-            Writing on strategy, positioning, and why most consultants never leave the boardroom.
+            Writing on making social media and ads work, in your client&apos;s words.
           </p>
           <p className="hero-sub">New pieces published as I write them, not on a schedule.</p>
         </div>

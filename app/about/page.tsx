@@ -81,7 +81,7 @@ export default function AboutPage() {
           </header>
           <div className="prose stack">
             <p>I teach business owners how to make social media and ads work. I also run OCIDM, where my team does it for clients who would rather have it done for them. The thinking I publish on this site is the same thinking underneath every client engagement.</p>
-            <p>My work sits at the intersection of strategy, positioning, content systems, and community building. I do not separate these things because they are not separate. A brand without a content system is a logo and a tagline. A content system without strategy is noise. A community without both is just an audience that doesn&apos;t know why it showed up.</p>
+            <p>Social media is your reputation department. People look you up before they ever call you. So I start with your client, what they are interested in and how they put it, and build everything from there.</p>
             <p>The practice has run across philanthropy, education, arts, and civic sectors. A philanthropic advisor whose clients raised $135M+ after repositioning. A festival that sold out for the first time in fifteen years. A festival that drew 15,000 people. A product launch that brought in $39,378.53 in about five months.</p>
             <p>None of those results came from tactics. They came from starting in the right place, with the right question, every time.</p>
             <p>Outside the work, I am a father. The fear of not being able to provide for my kids was one of the early engines that kept me pushing through the years when nothing was working. That same clarity about what actually matters is what keeps the work honest now.</p>

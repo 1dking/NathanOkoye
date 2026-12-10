@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Speaking",
   description:
-    "Nathan Okoye speaks on strategy, positioning, and why most consultants never leave the boardroom. Available for conferences, association meetings, and sector gatherings.",
+    "Nathan Okoye speaks on making social media and ads work, and why posting every day gets you nowhere. Available for conferences, association meetings, and business gatherings.",
 };
 
 export default function SpeakingPage() {
@@ -14,8 +14,7 @@ export default function SpeakingPage() {
           <p className="eyebrow hero-eyebrow">Speaking</p>
           <h1 className="hero-h1 text-balance">Speaking</h1>
           <p className="hero-sub">
-            Available for talks on strategy, positioning, and why most consultants never leave the
-            boardroom.
+            Available for talks on making social media and ads work, in your client&apos;s words.
           </p>
         </div>
       </section>
@@ -25,8 +24,7 @@ export default function SpeakingPage() {
           <div className="prose stack" style={{ maxWidth: "46rem" }}>
             <p>
               I speak on the same topics I write about, at conferences, association meetings, and
-              sector gatherings where the audience is leaders of established organizations rather
-              than marketing practitioners.
+              business gatherings where the audience is owners and leaders who want social media to work.
             </p>
           </div>
 
@@ -35,22 +33,20 @@ export default function SpeakingPage() {
           </header>
           <div className="prose stack" style={{ maxWidth: "46rem" }}>
             <p>
-              <strong>Most consultants never leave the boardroom.</strong> Why leadership-only
-              strategy fails and what the diagnostic model does instead.
+              <strong>Social media is your reputation department.</strong> People look you up before
+              they ever call you. How to make yours work like one.
             </p>
             <p>
-              <strong>The three views of an organization that almost never match.</strong> A working
-              session on finding the gap between leadership vision, operational reality, and customer
-              experience.
+              <strong>Posting every day and nothing&apos;s happening.</strong> You&apos;re posting for
+              yourself and your field, not in the language of the person you want to do business
+              with. How to fix that.
             </p>
             <p>
-              <strong>Fixing positioning before you buy more marketing.</strong> Why growth stalls
-              when the message is aimed at the wrong person, and how to know if that&apos;s
-              what&apos;s happening to you.
+              <strong>Say it back in their words.</strong> Find out what your client is interested in,
+              what they can&apos;t stand and how they put it. Then say it back to them.
             </p>
             <p>
-              The sectors I know best: cultural institutions, philanthropic practices, civic
-              organizations, established professional services.
+              I know festivals, arts, philanthropy, education and civic organizations best.
             </p>
           </div>
         </div>

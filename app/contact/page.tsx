@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Work with me",
   description:
-    "The diagnostic and the engagement live at OCIDM. If your organization has been doing the right things consistently and the numbers still won't compound, the scoping call is thirty minutes and it costs nothing.",
+    "Posting every day and nothing's happening? Let's talk. The call is 30 minutes and it costs nothing. If you'd rather have it done for you, that's what we do at OCIDM.",
 };
 
 export default function ContactPage() {
@@ -19,14 +19,14 @@ export default function ContactPage() {
       <section className="section">
         <div className="container">
           <div className="prose stack" style={{ maxWidth: "46rem" }}>
-            <p>The diagnostic and the engagement live at OCIDM.</p>
+            <p>Posting every day and nothing&apos;s happening? Let&apos;s talk.</p>
             <p>
-              If your organization has been doing the right things consistently and the numbers
-              still won&apos;t compound, the scoping call is thirty minutes and it costs nothing.
+              The call is 30 minutes and it costs nothing. If you&apos;d rather have it done for you,
+              that&apos;s what we do at OCIDM.
             </p>
             <div className="cta-row" style={{ marginTop: "1.5rem" }}>
               <a href="#" data-arivio-widget="open" className="btn btn-primary btn-lg">
-                Book a scoping call
+                Book a free 30 minute call
               </a>
             </div>
             <p style={{ marginTop: "2rem" }}>

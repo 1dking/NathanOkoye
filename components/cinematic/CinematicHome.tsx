@@ -543,15 +543,14 @@ export default function CinematicHome() {
       {/* ============ FINALE ============ */}
       <section className="cin-finale" aria-label="Work with Nathan">
         <div className="cin-marquee" aria-hidden="true">
-          AIMED WRONG · NOT BROKEN · AIMED WRONG · NOT BROKEN · AIMED WRONG · NOT BROKEN ·
+          THEIR WORDS · YOUR CLIENT · THEIR WORDS · YOUR CLIENT · THEIR WORDS · YOUR CLIENT ·
         </div>
         <div className="cin-finale-inner">
           <h2 className="cin-finale-heading">
-            Doing everything right and <em>still not compounding?</em>
+            Posting every day and <em>nothing&apos;s happening?</em>
           </h2>
           <p className="cin-finale-copy">
-            The diagnostic and the engagement live at OCIDM. The scoping call is thirty minutes and
-            it costs nothing.
+            Let&apos;s talk. The call is 30 minutes and it costs nothing.
           </p>
           <div className="cin-btn-row">
             <a href="#" data-arivio-widget="open" className="cin-btn cin-btn-solid">
