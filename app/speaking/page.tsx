@@ -62,7 +62,7 @@ export default function SpeakingPage() {
               you. This talk shows how to make yours work like one.
             </p>
 
-            <p>I know festivals, arts, philanthropy, education and civic organizations best.</p>
+            <p>I know festivals, arts, philanthropy, education, civic organizations and consultants best.</p>
           </div>
         </div>
       </section>
