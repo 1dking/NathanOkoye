@@ -15,7 +15,8 @@ export type FieldNote = {
   body: string[];
 };
 
-export const FIELD_NOTES: FieldNote[] = [
+/** Old pieces, written in the earlier positioning. Hidden 2026-12-10 until rewritten. Move back into FIELD_NOTES to show again. */
+const ARCHIVED_FIELD_NOTES: FieldNote[] = [
   {
     slug: "most-strategy-consultants-only-interview-leadership",
     title: "Most strategy consultants only interview leadership.",
@@ -105,6 +106,10 @@ export const FIELD_NOTES: FieldNote[] = [
     ],
   },
 ];
+
+/** Live pieces. Empty until new writing is approved. */
+export const FIELD_NOTES: FieldNote[] = [];
+void ARCHIVED_FIELD_NOTES;
 
 export function getFieldNote(slug: string): FieldNote | undefined {
   return FIELD_NOTES.find((n) => n.slug === slug);

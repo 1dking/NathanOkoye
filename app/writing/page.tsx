@@ -28,6 +28,9 @@ export default function WritingPage() {
       <section className="section">
         <div className="container">
           <div className="stack" style={{ maxWidth: "46rem" }}>
+            {posts.length === 0 && (
+              <p>New writing is on the way. Subscribe below and you will get it first.</p>
+            )}
             {posts.map((post) => (
               <article key={post.slug} style={{ paddingBlock: "1.5rem", borderBottom: "1px solid var(--line, rgba(0,0,0,0.08))" }}>
                 <h2 style={{ marginBottom: "0.6rem" }}>

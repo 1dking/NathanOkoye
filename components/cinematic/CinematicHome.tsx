@@ -476,6 +476,7 @@ export default function CinematicHome() {
       </section>
 
       {/* ============ RECENT THINKING — over The Closer ============ */}
+      {recentNotes.length > 0 && (
       <section className="cin-work" aria-label="Recent thinking">
         <video
           className="cin-video-bg"
@@ -509,6 +510,7 @@ export default function CinematicHome() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ============ RECENT WORK ============ */}
       <section className="cin-stats" aria-label="Recent work">
