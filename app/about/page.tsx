@@ -91,7 +91,7 @@ export default function AboutPage() {
               <img
                 src="/images/about.png"
                 alt="Nathan Okoye in a navy suit, seated in a teal wingback chair against a teal backdrop. A composed portrait."
-                style={{ objectPosition: "center top" }}
+                style={{ objectPosition: "center 24%" }}
               />
             </figure>
             <figure className="img-frame img-frame--landscape">
