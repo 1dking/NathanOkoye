@@ -32,15 +32,37 @@ export default function SpeakingPage() {
             <p className="eyebrow">The talk</p>
           </header>
           <div className="prose stack" style={{ maxWidth: "46rem" }}>
+            <h2 className="text-balance">Say it back in their words</h2>
             <p>
-              <strong>Say it back in their words.</strong> You&apos;re posting every day and nothing&apos;s
-              happening. That&apos;s because you&apos;re posting for yourself and people in your field.
-              In this talk, you find out what your client is interested in, what they can&apos;t stand and
-              how they put it. Then you say it back to them in their words.
+              A talk or a workshop, shaped to your group. For business owners and leaders who post
+              every day and see nothing happen.
             </p>
+
+            <h3>The problem</h3>
             <p>
-              I know festivals, arts, philanthropy, education and civic organizations best.
+              They told you to just post and it will come. That worked back in the day. It doesn&apos;t
+              now. Social media grew up. It shows people what they&apos;re interested in. If you
+              don&apos;t know what your client is interested in, you never show up in their feed.
             </p>
+
+            <h3>What your people walk away with</h3>
+            <ul>
+              <li>Why posting more doesn&apos;t fix it.</li>
+              <li>
+                How to find out what your client is interested in, what they can&apos;t stand, and how
+                they put it.
+              </li>
+              <li>How to say it back to them in their words, so they stop scrolling.</li>
+              <li>One step they can use on their own social media the next day.</li>
+            </ul>
+
+            <h3>The idea underneath</h3>
+            <p>
+              Social media is your reputation department. People look you up before they ever call
+              you. This talk shows how to make yours work like one.
+            </p>
+
+            <p>I know festivals, arts, philanthropy, education and civic organizations best.</p>
           </div>
         </div>
       </section>
