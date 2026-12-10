@@ -29,21 +29,14 @@ export default function SpeakingPage() {
           </div>
 
           <header className="section-header" style={{ marginTop: "3rem" }}>
-            <p className="eyebrow">Topics I present</p>
+            <p className="eyebrow">The talk</p>
           </header>
           <div className="prose stack" style={{ maxWidth: "46rem" }}>
             <p>
-              <strong>Social media is your reputation department.</strong> People look you up before
-              they ever call you. How to make yours work like one.
-            </p>
-            <p>
-              <strong>Posting every day and nothing&apos;s happening.</strong> You&apos;re posting for
-              yourself and your field, not in the language of the person you want to do business
-              with. How to fix that.
-            </p>
-            <p>
-              <strong>Say it back in their words.</strong> Find out what your client is interested in,
-              what they can&apos;t stand and how they put it. Then say it back to them.
+              <strong>Say it back in their words.</strong> You&apos;re posting every day and nothing&apos;s
+              happening. That&apos;s because you&apos;re posting for yourself and people in your field.
+              In this talk, you find out what your client is interested in, what they can&apos;t stand and
+              how they put it. Then you say it back to them in their words.
             </p>
             <p>
               I know festivals, arts, philanthropy, education and civic organizations best.
