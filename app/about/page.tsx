@@ -36,11 +36,10 @@ export default function AboutPage() {
             <h2 className="text-balance">I didn&apos;t climb the ladder. I climbed the tree.</h2>
           </header>
           <div className="prose stack">
-            <p>I started out doing everything. Websites. Videos. Graphics. Music videos for $500. Social media. If someone needed it and I could figure it out, I did it. I called it a business. What it actually was, was a one-man operation with no niche, no offer, and no idea what I was really selling.</p>
+            <p>I started out doing everything. Websites. Videos. Graphics. Music videos. Social media. If someone needed it and I could figure it out, I did it. I called it a business. What it actually was, was a one-man operation with no niche, no offer, and no idea what I was really selling.</p>
             <p>When someone asked me what I did, I told them everything. And I watched their eyes glaze over.</p>
-            <p>I didn&apos;t go to school for business. I didn&apos;t come up through an agency or a structured career path. I learned by doing, by failing, by staying up through the night to figure out what the textbooks don&apos;t teach. That felt like a weakness for a long time. I had imposter syndrome. I worried that because I hadn&apos;t climbed the ladder the conventional way, I didn&apos;t have the right to claim what I knew.</p>
-            <p>What I didn&apos;t see then was that the path I took gave me something that a structured career rarely does. I went deep into territory most people outsource or skip. I learned digital marketing from the inside out. I learned what happens when you build a website with no brand strategy behind it. I learned what happens when you post every day with no positioning. I learned what happens when you take clients who can&apos;t afford you because you&apos;re operating from scarcity and not from value.</p>
-            <p>I learned all of it the hard way. And that is exactly why the work holds up now.</p>
+            <p>I didn&apos;t go to school for business. I didn&apos;t come up through an agency. I learned by doing, by failing, by staying up through the night. For a long time that felt like a weakness. I had imposter syndrome.</p>
+            <p>What I didn&apos;t see then was that my path took me deep into territory most people skip. I learned what happens when you post every day and you&apos;re not speaking in the language of the person you want to do business with. I learned what happens when you take clients who can&apos;t afford you because you&apos;re working from scarcity.</p>
           </div>
         </div>
       </section>
@@ -53,11 +52,10 @@ export default function AboutPage() {
             <h2 className="text-balance">The moment everything changed.</h2>
           </header>
           <div className="prose stack">
-            <p>There was a client early on who told us she would pay later. She never did. That was the moment I understood I had been aiming at the wrong market with the talent I had.</p>
-            <p>There was another client we charged $5,000 for a website. She pushed back on the price, wanted to see more work. We did the project. When it was done, she told us she would have paid $15,000 more. She felt guilty for not paying us what we were worth. She offered to consult with us on how to charge what we deserved.</p>
-            <p>We didn&apos;t know what we were worth because we hadn&apos;t yet learned the language that communicates value. We were building brands for clients without having built our own.</p>
-            <p>The shift came in stages. First, I discovered brand strategy, which I realised was completely separate from digital marketing. Most digital marketing agencies don&apos;t understand brand strategy. That gap is why so much digital marketing produces activity but not results. Once I understood both, and understood how they connect, everything we produced for clients became more effective. Not incrementally. Completely.</p>
-            <p>Then came the harder shift. We had to stop taking clients who didn&apos;t fit. Not because we didn&apos;t need the money. Because working with the wrong clients was costing us the time, the clarity, and the confidence we needed to build something real. We let go of work that wasn&apos;t right for us. We got more focused, less stressed, and started producing results that actually reflected what we were capable of.</p>
+            <p>A client told us she would pay later. She never did. That&apos;s when I understood I had been aiming at the wrong market with the talent I had.</p>
+            <p>Another client pushed back on our price. When we finished, she told us she would have paid far more. We didn&apos;t know what we were worth because we hadn&apos;t learned to say it in a way people understand.</p>
+            <p>So we stopped taking clients who didn&apos;t fit. We got more focused, less stressed, and the results finally matched what we were capable of.</p>
+            <p>I learned all of it the hard way. That&apos;s exactly why the work holds up now.</p>
           </div>
         </div>
       </section>
