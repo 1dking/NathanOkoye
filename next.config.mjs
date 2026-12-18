@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Clean address for the free LinkedIn worksheet (static file in public/).
+  async rewrites() {
+    return [
+      { source: "/linkedin-worksheet", destination: "/linkedin-worksheet.html" },
+      { source: "/LinkedIn-worksheet", destination: "/linkedin-worksheet.html" },
+    ];
+  },
   async redirects() {
     return [
       // Old positioning (brand strategist / CORE framework era) — fully
