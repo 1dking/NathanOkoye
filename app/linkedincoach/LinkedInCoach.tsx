@@ -5,6 +5,8 @@ import PhoneMock from "./PhoneMock";
 import ReportView, { type Result, type Meta } from "./ReportView";
 import "./phonemock.css";
 
+const CONSENT_TEXT = "Yes, add me to Nate's list for the LinkedIn tips. One click to leave.";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.ocidm.io";
 
 const GROUPS = ["Business owner", "Consultant or coach", "Agency or professional services", "Executive or leader", "Creator or influencer", "Looking for work", "Something else"];
@@ -39,7 +41,7 @@ export default function LinkedInCoach() {
     try {
       const res = await fetch(`${API_URL}/api/first-impression/start`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, name, url, group, audience, website: trap, self_rating: rating, subscribe }),
+        body: JSON.stringify({ email, name, url, group, audience, website: trap, self_rating: rating, subscribe, consent_text: CONSENT_TEXT }),
       });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) { setError(j.error || "Something went wrong. Please try again."); return; }
@@ -114,7 +116,7 @@ export default function LinkedInCoach() {
           <input className="lc-input" placeholder="linkedin.com/in/your-name" value={link} onChange={(e) => setLink(e.target.value)} required />
           <input className="lc-input" placeholder="First name" value={name} onChange={(e) => setName(e.target.value)} />
           <input className="lc-input" type="email" placeholder="Your email, so we can send a copy" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          <label className="lc-check"><input type="checkbox" checked={subscribe} onChange={(e) => setSubscribe(e.target.checked)} /> <span>Yes, add me to Nate's list for the LinkedIn tips. One click to leave.</span></label>
+          <label className="lc-check"><input type="checkbox" checked={subscribe} onChange={(e) => setSubscribe(e.target.checked)} /> <span>{CONSENT_TEXT}</span></label>
           <input className="lc-hp" tabIndex={-1} autoComplete="off" aria-hidden name="website" value={trap} onChange={(e) => setTrap(e.target.value)} />
           {error && <p className="lc-err">{error}</p>}
           <button type="submit" className="lc-btn">Read my profile</button>
