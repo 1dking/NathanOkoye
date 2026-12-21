@@ -1,0 +1,26 @@
+.lc .pm { text-align: center; }
+.lc .pm-phone { position: relative; width: 250px; margin: 0 auto; border-radius: 38px; padding: 9px; background: #101211; border: 1px solid rgba(242,237,224,.25); box-shadow: 0 30px 80px rgba(16,185,129,.18), 0 0 0 1px #000; transform: rotate(3deg); }
+.lc .pm-notch { position: absolute; z-index: 5; top: 16px; left: 50%; transform: translateX(-50%); width: 70px; height: 20px; border-radius: 99px; background: #000; }
+.lc .pm-screen { position: relative; overflow: hidden; height: 470px; border-radius: 30px; background: #fff; color: #1b1f23; text-align: left; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+.lc .pm-banner { height: 78px; background: linear-gradient(120deg, #050605, #0f3d2e 60%, #10b981); }
+.lc .pm-avatar { position: absolute; top: 44px; left: 14px; width: 72px; height: 72px; border-radius: 50%; border: 3px solid #fff; object-fit: cover; }
+.lc .pm-body { padding: 42px 14px 0; }
+.lc .pm-name { font-weight: 700; font-size: 16px; margin: 0; }
+.lc .pm-head { font-size: 11.5px; line-height: 1.35; margin: 3px 0 0; color: #333; }
+.lc .pm-meta { font-size: 10px; color: #777; margin: 4px 0 0; }
+.lc .pm-btns { display: flex; gap: 6px; margin-top: 8px; }
+.lc .pm-btns span { font-size: 11px; font-weight: 600; padding: 4px 14px; border-radius: 99px; }
+.lc .pm-b1 { background: #0a66c2; color: #fff; } .lc .pm-b2 { border: 1px solid #0a66c2; color: #0a66c2; }
+.lc .pm-h { font-weight: 700; font-size: 13px; margin: 14px 0 3px; }
+.lc .pm-text { font-size: 11px; line-height: 1.4; margin: 0; color: #333; }
+.lc .pm-feat { display: flex; gap: 6px; } .lc .pm-feat span { flex: 1; height: 58px; border-radius: 6px; background: #e9ecef; }
+.lc .pm-scan { position: absolute; left: 0; right: 0; height: 70px; top: -70px; background: linear-gradient(to bottom, rgba(52,211,153,0), rgba(52,211,153,.5)); border-bottom: 2px solid #34d399; animation: pmscan 4.4s ease-in-out infinite; }
+@keyframes pmscan { 0% { top: -70px; } 80%, 100% { top: 470px; } }
+.lc .pm-cap { margin-top: 1.25rem; font-size: .95rem; color: var(--cin-cream-dim); font-style: italic; }
+.lc .pm-step { margin: .1rem 0 0; font-family: var(--cin-display); text-transform: uppercase; font-size: 1.7rem; color: var(--cin-emerald-bright); animation: pmin .5s ease; }
+@keyframes pmin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pm-scan { animation: none; } }
+
+.lc .pm-banner { position: relative; padding: 28px 8px 0 92px; background: radial-gradient(circle at 80% 30%, rgba(52,211,153,.55) 0 2px, transparent 3px), radial-gradient(circle at 60% 70%, rgba(52,211,153,.4) 0 2px, transparent 3px), linear-gradient(120deg, #050605, #0c2a20); }
+.lc .pm-bt { display: block; font-family: var(--cin-display); text-transform: uppercase; color: #fff; font-size: 14px; line-height: 1; }
+.lc .pm-bs { display: block; font-size: 7px; color: #cfd8d3; margin-top: 4px; font-style: italic; }
