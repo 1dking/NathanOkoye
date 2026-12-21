@@ -21,6 +21,6 @@
 @keyframes pmin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pm-scan { animation: none; } }
 
-.lc .pm-banner { position: relative; padding: 12px 10px 0 96px; background: radial-gradient(circle at 80% 30%, rgba(52,211,153,.55) 0 2px, transparent 3px), radial-gradient(circle at 60% 70%, rgba(52,211,153,.4) 0 2px, transparent 3px), linear-gradient(120deg, #050605, #0c2a20); }
-.lc .pm-bt { display: block; font-family: var(--cin-display); text-transform: uppercase; color: #fff; font-size: 17px; line-height: 1; }
+.lc .pm-banner { position: relative; padding: 28px 8px 0 92px; background: radial-gradient(circle at 80% 30%, rgba(52,211,153,.55) 0 2px, transparent 3px), radial-gradient(circle at 60% 70%, rgba(52,211,153,.4) 0 2px, transparent 3px), linear-gradient(120deg, #050605, #0c2a20); }
+.lc .pm-bt { display: block; font-family: var(--cin-display); text-transform: uppercase; color: #fff; font-size: 14px; line-height: 1; }
 .lc .pm-bs { display: block; font-size: 7px; color: #cfd8d3; margin-top: 4px; font-style: italic; }
