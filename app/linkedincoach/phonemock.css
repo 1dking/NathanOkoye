@@ -25,8 +25,13 @@
 .lc .pm-bt { display: block; font-family: var(--cin-display); text-transform: uppercase; color: #fff; font-size: 14px; line-height: 1; }
 .lc .pm-bs { display: block; font-size: 7px; color: #cfd8d3; margin-top: 4px; font-style: italic; }
 
-.lc .pm-phone { width: 290px; }
-.lc .pm-screen { background: #1b1f23; height: 520px; }
+.lc .pm-phone { width: 330px; }
+.lc .pm-screen { background: #1b1f23; height: 590px; }
 .lc .pm-shot { display: block; width: 100%; height: auto; margin-top: 30px; }
 .lc .pm-skel { padding: 10px 12px; } .lc .pm-skel span { display: block; height: 62px; margin-bottom: 8px; border-radius: 8px; background: #262b30; }
-@keyframes pmscan { 0% { top: -70px; } 80%, 100% { top: 520px; } }
+@keyframes pmscan { 0% { top: -70px; } 80%, 100% { top: 590px; } }
+
+.lc .pm-shot { margin-top: 0; }
+.lc .pm-roll { padding-top: 26px; animation: pmroll 34s ease-in-out infinite alternate; }
+@keyframes pmroll { 0%, 6% { transform: translateY(0); } 94%, 100% { transform: translateY(calc(-100% + 590px - 26px)); } }
+@media (prefers-reduced-motion: reduce) { .lc .pm-roll { animation: none; } }

@@ -16,8 +16,7 @@ export default function PhoneMock() {
       <div className="pm-phone" aria-hidden="true">
         <div className="pm-notch" />
         <div className="pm-screen">
-          <img className="pm-shot" src="/images/profile-mobile.jpg" alt="" width={704} height={724} />
-          <div className="pm-skel"><span /><span /><span /></div>
+          <div className="pm-roll"><img className="pm-shot" src="/images/profile-full.jpg" alt="" width={518} height={1840} /></div>
           <div className="pm-scan" />
         </div>
       </div>
