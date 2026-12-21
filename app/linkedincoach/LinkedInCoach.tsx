@@ -1,31 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import PhoneMock from "./PhoneMock";
+import ReportView, { type Result, type Meta } from "./ReportView";
+import "./phonemock.css";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.ocidm.io";
 
 const GROUPS = ["Business owner", "Consultant or coach", "Agency or professional services", "Executive or leader", "Creator or influencer", "Looking for work", "Something else"];
 const AUDIENCES = ["Clients or customers", "Employers or recruiters", "Investors or funders", "Partners", "Someone else"];
-
-type Area = { name: string; score: number; quote: string; why: string };
-type Section = { name: string; rating: "working" | "small_tweak" | "fix_this"; note: string };
-type Result = {
-  archetype: string; stranger_assumes: string; score: number; areas: Area[]; sections: Section[];
-  rewrites: { headline: string; about_opening: string }; fix_list: { step: string; minutes: number }[]; audience_note: string;
-};
-
-const tag: Record<Section["rating"], [string]> = {
-  working: ["Working"], small_tweak: ["Small tweak"], fix_this: ["Fix this"],
-};
-
-function Copy({ text }: { text: string }) {
-  const [done, setDone] = useState(false);
-  return (
-    <button type="button" className="lc-copy" onClick={() => { navigator.clipboard?.writeText(text).then(() => setDone(true)).catch(() => {}); }}>
-      {done ? "Copied" : "Copy this"}
-    </button>
-  );
-}
 
 export default function LinkedInCoach() {
   const [step, setStep] = useState(0);
@@ -35,6 +18,10 @@ export default function LinkedInCoach() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [trap, setTrap] = useState("");
+  const [rating, setRating] = useState(6);
+  const [tick, setTick] = useState(0);
+  const [meta, setMeta] = useState<Meta | null>(null);
+  const [rid, setRid] = useState("");
   const [error, setError] = useState("");
   const [phase, setPhase] = useState("reading");
   const [result, setResult] = useState<Result | null>(null);
@@ -42,6 +29,7 @@ export default function LinkedInCoach() {
 
   useEffect(() => { window.scrollTo({ top: 0 }); }, [step]);
   useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
+  useEffect(() => { if (step !== 4) return; const t = setInterval(() => setTick((n) => n + 1), 2600); return () => clearInterval(t); }, [step]);
 
   async function start(e: React.FormEvent) {
     e.preventDefault();
@@ -50,18 +38,18 @@ export default function LinkedInCoach() {
     try {
       const res = await fetch(`${API_URL}/api/first-impression/start`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, name, url, group, audience, website: trap }),
+        body: JSON.stringify({ email, name, url, group, audience, website: trap, self_rating: rating }),
       });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) { setError(j.error || "Something went wrong. Please try again."); return; }
       setStep(4); setPhase("reading");
-      const id = j.id; let tries = 0;
+      const id = j.id; setRid(id); setTick(0); let tries = 0;
       timer.current = setInterval(async () => {
         tries += 1;
         try {
           const s = await (await fetch(`${API_URL}/api/first-impression/status?id=${id}`)).json();
           if (s.status === "reading" || s.status === "analysing") setPhase(s.status);
-          if (s.status === "done") { clearInterval(timer.current!); setResult(s.result); setStep(5); }
+          if (s.status === "done") { clearInterval(timer.current!); setResult(s.result); setMeta(s.meta || null); setStep(5); }
           if (s.status === "error" || s.status === "unknown" || tries > 80) {
             clearInterval(timer.current!);
             setError(s.code === "provider_off" || s.code === "provider_not_wired"
@@ -76,12 +64,15 @@ export default function LinkedInCoach() {
 
   if (step === 0) {
     return (
-      <div>
-        <p className="lc-eyebrow">Free LinkedIn check</p>
-        <h1 style={{ marginTop: "1rem" }}>Someone just opened your LinkedIn. <em>What did they see?</em></h1>
-        <p className="lc-lead">We read your public profile the way a stranger does, tell you what they walk away thinking, and rewrite the parts that cost you. About two minutes.</p>
-        <button type="button" className="lc-btn" onClick={() => setStep(1)}>Show me what they see</button>
-        <p className="lc-dim">Free. For any person or company on LinkedIn.</p>
+      <div className="lc-hero">
+        <div className="lc-hero-copy">
+          <p className="lc-eyebrow">Free LinkedIn first impression test</p>
+          <h1 style={{ marginTop: "1rem" }}>What did <br />they <em className="lc-serif">see?</em></h1>
+          <p className="lc-lead">Someone just opened your LinkedIn. We read your public profile the way a stranger does, tell you what they walk away thinking, and rewrite the parts that cost you. About two minutes.</p>
+          <button type="button" className="lc-btn" onClick={() => setStep(1)}>Start my free check</button>
+          <p className="lc-dim">Free. For any person or company on LinkedIn.</p>
+        </div>
+        <PhoneMock />
       </div>
     );
   }
@@ -97,7 +88,19 @@ export default function LinkedInCoach() {
     return (
       <div>
         <h2>Who do you most want to impress?</h2>
-        <div className="lc-grid">{AUDIENCES.map((a) => <button key={a} type="button" className="lc-choice" onClick={() => { setAudience(a); setStep(3); }}>{a}</button>)}</div>
+        <div className="lc-grid">{AUDIENCES.map((a) => <button key={a} type="button" className="lc-choice" onClick={() => { setAudience(a); setStep(6); }}>{a}</button>)}</div>
+      </div>
+    );
+  }
+  if (step === 6) {
+    return (
+      <div>
+        <h2>How clear is your LinkedIn today?</h2>
+        <p className="lc-dim">Be honest. We&apos;ll show you how a stranger scores it next to your own rating.</p>
+        <p className="lc-score" style={{ marginTop: "1.5rem" }}>{rating}<span> / 10</span></p>
+        <input type="range" min={1} max={10} value={rating} onChange={(e) => setRating(Number(e.target.value))} className="lc-range" aria-label="How clear is your LinkedIn" />
+        <div className="lc-row" style={{ fontWeight: 400, color: "var(--cin-cream-dim)", marginTop: ".4rem" }}><span>Confusing</span><span>Crystal clear</span></div>
+        <button type="button" className="lc-btn" onClick={() => setStep(3)}>Next</button>
       </div>
     );
   }
@@ -122,45 +125,16 @@ export default function LinkedInCoach() {
     return (
       <div className="lc-load">
         <h2>{phase === "analysing" ? "Reading it like a stranger would." : "Opening your profile."}</h2>
+        <p className="lc-step-msg" key={tick}>{["Reading your headline", "Reading your About", "Checking what you feature", "Looking at your experience", "Weighing your proof", "Writing your rewrites"][tick % 6]}&hellip;</p>
         <p className="lc-dim">This takes about two minutes. Keep this tab open.</p>
         <div className="lc-pulse"><i /></div>
       </div>
     );
   }
-  const r = result!;
   return (
     <div>
-      <p className="lc-eyebrow">{r.archetype}</p>
-      <h2 style={{ marginTop: ".75rem" }}>{r.stranger_assumes}</h2>
-      <p className="lc-score">{r.score}<span> / 100</span></p>
-      <div style={{ marginTop: "1.5rem" }}>
-        {r.areas.map((a) => (
-          <div key={a.name} className="lc-card">
-            <div className="lc-row"><span>{a.name}</span><span>{a.score} / 5</span></div>
-            <div className="lc-bar"><i style={{ width: `${a.score * 20}%` }} /></div>
-            {a.quote && <p className="lc-q">{a.quote}</p>}
-            <p style={{ marginTop: ".5rem" }}>{a.why}</p>
-          </div>
-        ))}
-      </div>
-      {r.audience_note && <p style={{ marginTop: "2rem" }}>{r.audience_note}</p>}
-      <h3>Rewrites you can use</h3>
-      <div className="lc-card"><p className="lc-eyebrow">Headline</p><p style={{ marginTop: ".5rem" }}>{r.rewrites.headline}</p><Copy text={r.rewrites.headline} /></div>
-      <div className="lc-card"><p className="lc-eyebrow">About, opening lines</p><p style={{ marginTop: ".5rem" }}>{r.rewrites.about_opening}</p><Copy text={r.rewrites.about_opening} /></div>
-      {r.sections.length > 0 && (<>
-        <h3>Section by section</h3>
-        {r.sections.map((s) => (
-          <div key={s.name} className="lc-card"><p><b>{s.name}</b> <span className={`lc-tag-${s.rating}`} style={{ marginLeft: ".5rem", fontSize: "1rem" }}>{tag[s.rating]?.[0]}</span></p><p className="lc-dim" style={{ marginTop: ".3rem" }}>{s.note}</p></div>
-        ))}
-      </>)}
-      <h3>Your 15 minute fix list</h3>
-      <ol className="lc-ol">{r.fix_list.map((f, i) => <li key={i}>{f.step} <span style={{ color: "var(--cin-cream-dim)" }}>({f.minutes} min)</span></li>)}</ol>
-      <div className="lc-card" style={{ marginTop: "3rem", padding: "1.6rem" }}>
-        <h2 style={{ fontSize: "2rem" }}>Want a real person to look?</h2>
-        <p className="lc-dim">We read your profile ourselves and send you a short video of what we see.</p>
-        <a className="lc-btn" style={{ marginTop: "1.25rem" }} href="/contact">Talk to us</a>
-        <a className="lc-btn lc-btn-ghost" style={{ marginTop: "1.25rem" }} href="https://www.arivio.io/p/free-guide">Get the free guide</a>
-      </div>
+      <ReportView result={result!} meta={meta} selfRating={rating} site="https://nathanokoye.com" />
+      {rid && <p className="lc-dim" style={{ marginTop: "2rem" }}>We also emailed you a link to this report. <a href={`/linkedincoach/report?id=${rid}`} style={{ color: "var(--cin-emerald-bright)" }}>Open it on its own page</a>.</p>}
       <button type="button" className="lc-link" onClick={() => { setResult(null); setLink(""); setStep(0); }}>Check another profile</button>
     </div>
   );

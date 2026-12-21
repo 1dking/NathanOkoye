@@ -1,4 +1,5 @@
-.lc { background: var(--cin-ink); color: var(--cin-cream); min-height: 100svh; padding: 8rem 1.5rem 7rem; font-family: var(--cin-sans); }
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
+.lc { background: var(--cin-ink); color: var(--cin-cream); min-height: 100svh; padding: 8rem 1.5rem 7rem; font-family: 'Figtree', var(--cin-sans); }
 .lc-wrap { max-width: 42rem; margin: 0 auto; min-height: 70svh; }
 .lc h1, .lc h2, .lc h3 { font-family: var(--cin-display); font-weight: 400; text-transform: uppercase; line-height: 1.02; letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
 .lc h1 { font-size: clamp(2.6rem, 8vw, 4.75rem); }
@@ -53,3 +54,32 @@ body:has(.lc) .site-footer { display: none; }
   .lc-btn-ghost { margin-left: 0; }
   .lc-btn { display: block; margin-left: auto; margin-right: auto; width: fit-content; }
 }
+
+/* hero with the phone, serif accent word like the poster */
+.lc-wrap { max-width: 62rem; }
+.lc-wrap > div:not(.lc-hero) { max-width: 42rem; margin-left: auto; margin-right: auto; }
+.lc-hero { display: grid; gap: 3.5rem; align-items: center; }
+@media (min-width: 860px) { .lc-hero { grid-template-columns: 1.15fr .85fr; } }
+.lc .lc-serif, .lc h1 em.lc-serif { font-family: var(--font-display, 'Fraunces', Georgia, serif); font-style: italic; font-weight: 400; text-transform: none; color: var(--cin-emerald-bright); }
+.lc-hero h1 { font-size: clamp(3.4rem, 11vw, 6.5rem); line-height: .98; }
+.lc-range { width: 100%; margin-top: 1.5rem; accent-color: var(--cin-emerald-bright); height: 2rem; }
+.lc-step-msg { margin-top: 1.5rem; color: var(--cin-emerald-bright); font-size: 1.2rem; animation: pmin .5s ease; }
+@media (max-width: 859px) { .lc-hero { text-align: center; } .lc-hero .lc-lead { margin-left: auto; margin-right: auto; } .pm-phone { transform: none; } }
+
+/* report */
+.lc-scorebox { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2rem; margin-top: 1rem; }
+.lc-vs p { margin: .2rem 0; font-size: 1.1rem; } .lc-vs b { color: var(--cin-emerald-bright); }
+.lc-orig { font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--cin-cream-dim); margin-top: .9rem !important; }
+.lc-orig.lc-new { color: var(--cin-emerald-bright); }
+.lc-share { margin-top: 1rem; padding: 2rem 1.5rem; border: 1px solid var(--cin-emerald-dim); border-radius: 1rem; background: radial-gradient(circle at 80% 0%, rgba(16,185,129,.18), transparent 60%), #0a0c0b; text-align: center; }
+.lc-share-score { font-family: var(--cin-display); font-size: 6rem !important; line-height: 1; margin: .5rem 0 0; } .lc-share-score span { font-size: 1.6rem; color: var(--cin-cream-dim); }
+.lc-share-arch { font-family: var(--font-display, 'Fraunces', serif); font-style: italic; color: var(--cin-emerald-bright); font-size: 1.6rem !important; margin: .5rem 0 1rem; }
+@media print { .site-header, .lc-head, .lc-btn, .lc-link, .lc-copy { display: none !important; } .lc { padding-top: 1rem; } }
+
+/* specificity fixes */
+.lc .lc-score { font-size: 5rem; margin-top: 0; }
+.lc .lc-score span { font-size: 1.6rem; }
+.lc .lc-share-score { font-size: 6rem; }
+.lc .lc-share-arch { font-size: 1.6rem; }
+.lc .lc-report > h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.1; }
+.lc .lc-hero .lc-lead { font-size: 1.2rem; }
