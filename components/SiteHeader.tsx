@@ -60,6 +60,16 @@ export default function SiteHeader() {
   const isCurrent = (href: string) =>
     pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
+  if (pathname.startsWith("/linkedincoach")) {
+    return (
+      <header className="lc-head">
+        <Link href="/" aria-label="Nathan Okoye home">
+          <Image src="/images/logo.png" alt="Nathan Okoye" width={320} height={400} priority className="lc-logo" />
+        </Link>
+      </header>
+    );
+  }
+
   return (
     <header className={`site-header${isScrolled ? " is-scrolled" : ""}`} id="siteHeader">
       <div className="container">

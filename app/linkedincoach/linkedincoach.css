@@ -35,3 +35,21 @@
 .lc-pulse i { display: block; width: 33%; height: 100%; background: var(--cin-emerald-bright); border-radius: 99px; animation: lcp 1.4s ease-in-out infinite; }
 @keyframes lcp { 0% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }
 .lc-link { background: none; border: 0; color: var(--cin-cream-dim); text-decoration: underline; font: 400 1.1rem var(--cin-sans); cursor: pointer; margin-top: 2rem; padding: 0; }
+
+/* logo-only header and footer on this page */
+.lc-head { position: absolute; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: center; padding-top: 2rem; }
+.lc-logo { width: 84px; height: auto; }
+@media (min-width: 768px) { .lc-logo { width: 104px; } }
+.lc { padding-top: 11rem; }
+body:has(.lc) .site-footer { display: none; }
+
+/* phone: centre everything */
+@media (max-width: 559px) {
+  .lc-wrap { text-align: center; }
+  .lc .lc-lead { margin-left: auto; margin-right: auto; }
+  .lc-choice { text-align: center; }
+  .lc-row { justify-content: center; gap: 1.25rem; }
+  .lc-ol { text-align: left; display: inline-block; }
+  .lc-btn-ghost { margin-left: 0; }
+  .lc-btn { display: block; margin-left: auto; margin-right: auto; width: fit-content; }
+}
