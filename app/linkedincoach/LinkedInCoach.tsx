@@ -16,6 +16,7 @@ export default function LinkedInCoach() {
   const [audience, setAudience] = useState("");
   const [link, setLink] = useState("");
   const [email, setEmail] = useState("");
+  const [subscribe, setSubscribe] = useState(false);
   const [name, setName] = useState("");
   const [trap, setTrap] = useState("");
   const [rating, setRating] = useState(6);
@@ -38,7 +39,7 @@ export default function LinkedInCoach() {
     try {
       const res = await fetch(`${API_URL}/api/first-impression/start`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, name, url, group, audience, website: trap, self_rating: rating }),
+        body: JSON.stringify({ email, name, url, group, audience, website: trap, self_rating: rating, subscribe }),
       });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) { setError(j.error || "Something went wrong. Please try again."); return; }
@@ -113,10 +114,11 @@ export default function LinkedInCoach() {
           <input className="lc-input" placeholder="linkedin.com/in/your-name" value={link} onChange={(e) => setLink(e.target.value)} required />
           <input className="lc-input" placeholder="First name" value={name} onChange={(e) => setName(e.target.value)} />
           <input className="lc-input" type="email" placeholder="Your email, so we can send a copy" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <label className="lc-check"><input type="checkbox" checked={subscribe} onChange={(e) => setSubscribe(e.target.checked)} /> <span>Yes, add me to Nate's list for the LinkedIn tips. One click to leave.</span></label>
           <input className="lc-hp" tabIndex={-1} autoComplete="off" aria-hidden name="website" value={trap} onChange={(e) => setTrap(e.target.value)} />
           {error && <p className="lc-err">{error}</p>}
           <button type="submit" className="lc-btn">Read my profile</button>
-          <p className="lc-dim">We only read your public profile. Your email gets you a copy of the report and our occasional LinkedIn tips. Unsubscribe any time.</p>
+          <p className="lc-dim">We only read your public profile. Your report comes either way.</p>
         </form>
       </div>
     );
