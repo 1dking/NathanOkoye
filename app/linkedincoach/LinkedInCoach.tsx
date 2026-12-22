@@ -71,7 +71,7 @@ export default function LinkedInCoach() {
         <div className="lc-hero-copy">
           <p className="lc-eyebrow">Free LinkedIn first impression test</p>
           <h1 style={{ marginTop: "1rem" }}>What did <br />they <em className="lc-serif">see?</em></h1>
-          <p className="lc-lead">Someone just opened your LinkedIn. We read your public profile the way a stranger does, tell you what they walk away thinking, and rewrite the parts that cost you. About two minutes.</p>
+          <p className="lc-lead">Someone just opened your LinkedIn. I read your public profile the way a stranger does, tell you what they walk away thinking, and rewrite the parts that cost you. About two minutes.</p>
           <button type="button" className="lc-btn" onClick={() => setStep(1)}>Start my free check</button>
           <p className="lc-dim">Free. For any person or company on LinkedIn.</p>
         </div>

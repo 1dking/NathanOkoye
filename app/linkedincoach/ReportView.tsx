@@ -84,8 +84,8 @@ export default function ReportView({ result: r, meta, selfRating, site }: { resu
 
       <div className="lc-card" style={{ marginTop: "3rem", padding: "1.6rem" }}>
         <h2 style={{ fontSize: "2rem" }}>Want a real person to look?</h2>
-        <p className="lc-dim">We read your profile ourselves and send you a short video of what we see.</p>
-        <a className="lc-btn" style={{ marginTop: "1.25rem" }} href="/contact">Talk to us</a>
+        <p className="lc-dim">Want a second pair of eyes on it? Reply to the email and tell me what you'd like help with.</p>
+        <a className="lc-btn" style={{ marginTop: "1.25rem" }} href="/contact">Talk to me</a>
         <a className="lc-btn lc-btn-ghost" style={{ marginTop: "1.25rem" }} href="https://www.arivio.io/p/free-guide">Get the free guide</a>
       </div>
       <button type="button" className="lc-link" onClick={() => window.print()}>Download as PDF</button>
