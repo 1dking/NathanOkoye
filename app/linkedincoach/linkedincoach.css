@@ -85,3 +85,7 @@ body:has(.lc) .site-footer { display: none; }
 .lc .lc-hero .lc-lead { font-size: 1.2rem; }
 .lc .lc-check { display: flex; gap: .7rem; align-items: flex-start; margin: .2rem 0 1rem; color: var(--cin-cream-dim); font-size: 1.05rem; text-align: left; cursor: pointer; }
 .lc .lc-check input { margin-top: .3rem; width: 1.1rem; height: 1.1rem; accent-color: #26be80; flex: none; }
+
+/* Match the LinkedIn post look: Fraunces italic accent word, Figtree for buttons, inputs and links */
+.lc .lc-serif, .lc h1 em.lc-serif, .lc-share-arch { font-family: "Fraunces", Georgia, serif; font-weight: 400; }
+.lc .lc-btn, .lc .lc-input, .lc .lc-link { font-family: "Figtree", system-ui, sans-serif; }
