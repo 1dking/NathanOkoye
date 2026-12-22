@@ -115,12 +115,12 @@ export default function LinkedInCoach() {
         <form onSubmit={start}>
           <input className="lc-input" placeholder="linkedin.com/in/your-name" value={link} onChange={(e) => setLink(e.target.value)} required />
           <input className="lc-input" placeholder="First name" value={name} onChange={(e) => setName(e.target.value)} />
-          <input className="lc-input" type="email" placeholder="Your email, so we can send a copy" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <input className="lc-input" type="email" placeholder="Your email, so I can send a copy" value={email} onChange={(e) => setEmail(e.target.value)} required />
           <label className="lc-check"><input type="checkbox" checked={subscribe} onChange={(e) => setSubscribe(e.target.checked)} /> <span>{CONSENT_TEXT}</span></label>
           <input className="lc-hp" tabIndex={-1} autoComplete="off" aria-hidden name="website" value={trap} onChange={(e) => setTrap(e.target.value)} />
           {error && <p className="lc-err">{error}</p>}
           <button type="submit" className="lc-btn">Read my profile</button>
-          <p className="lc-dim">We only read your public profile. Your report comes either way.</p>
+          <p className="lc-dim">I only read your public profile. Your report comes either way.</p>
         </form>
       </div>
     );
@@ -138,7 +138,7 @@ export default function LinkedInCoach() {
   return (
     <div>
       <ReportView result={result!} meta={meta} selfRating={rating} site="https://nathanokoye.com" />
-      {rid && <p className="lc-dim" style={{ marginTop: "2rem" }}>We also emailed you a link to this report. <a href={`/linkedincoach/report?id=${rid}`} style={{ color: "var(--cin-emerald-bright)" }}>Open it on its own page</a>.</p>}
+      {rid && <p className="lc-dim" style={{ marginTop: "2rem" }}>I also emailed you a link to this report. <a href={`/linkedincoach/report?id=${rid}`} style={{ color: "var(--cin-emerald-bright)" }}>Open it on its own page</a>.</p>}
       <button type="button" className="lc-link" onClick={() => { setResult(null); setLink(""); setStep(0); }}>Check another profile</button>
     </div>
   );
