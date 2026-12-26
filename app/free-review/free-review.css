@@ -99,3 +99,15 @@ body:has(.fr) .site-footer { display: none; }
   .fr-herobg .fr-hero { padding-top: calc(80vw + 1rem); }
   .fr-hero-text { display: block; }
 }
+
+/* v13 reader's-lens additions */
+.fr-strip--col { display: block; }
+.fr-strip--col p { font-size: 1.2rem; line-height: 1.55; max-width: 52rem; margin-bottom: 1rem; }
+.fr-strip--col p:last-child { margin-bottom: 0; }
+.fr-intro { font-size: 1.3rem; line-height: 1.55; max-width: 46rem; margin-top: 1.2rem; }
+.fr-quote { font-size: 1.1rem; line-height: 1.5; margin-top: 1rem; font-style: italic; color: var(--cin-cream); }
+.fr-card .fr-text { min-height: 0; margin-top: .8rem; }
+.fr-card .fr-quote + .fr-text { color: var(--cin-cream-dim); }
+.fr-final-h { font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
+@media (min-width: 900px) { .fr-herobg .fr-hero h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); } }
+.fr-strip--col { padding-left: max(1.5rem, calc((100% - 82rem) / 2 + 1.5rem)); padding-right: max(1.5rem, calc((100% - 82rem) / 2 + 1.5rem)); padding-top: 2.5rem; padding-bottom: 2.5rem; }
