@@ -63,6 +63,7 @@ export default function SiteHeader() {
   if (pathname.startsWith("/free-review")) {
     return (
       <header className="fr-head">
+        <div className="fr-head-in">
         <Link href="/" aria-label="Nathan Okoye home">
           <Image src="/images/logo.png" alt="Nathan Okoye" width={320} height={400} priority />
         </Link>
@@ -73,6 +74,7 @@ export default function SiteHeader() {
           <Link href="/free-review" aria-current="page">Free review</Link>
         </nav>
         <a className="fr-pillbtn" href="https://www.arivio.io/book/nate">Book free call</a>
+        </div>
       </header>
     );
   }

@@ -77,10 +77,19 @@
 }
 /* page chrome */
 body:has(.fr) .site-footer { display: none; }
-.fr-head { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; background: rgba(5,6,5,.88); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(242,237,224,.12); font-family: 'Figtree', var(--cin-sans); }
+.fr-head { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(5,6,5,.88); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(242,237,224,.12); font-family: 'Figtree', var(--cin-sans); }
 .fr-head nav { display: flex; gap: 1.8rem; }
 .fr-head nav a { color: var(--cin-cream); text-decoration: none; font-weight: 600; font-size: 1.05rem; }
 .fr-head nav a[aria-current="page"] { color: var(--cin-emerald-bright); border-bottom: 2px solid var(--cin-emerald-bright); }
 .fr-head .fr-pillbtn { background: var(--cin-emerald-bright); color: var(--cin-ink); font-weight: 700; border-radius: 999px; padding: .7rem 1.3rem; text-decoration: none; white-space: nowrap; }
 .fr-head img { width: 52px; height: auto; display: block; }
 @media (max-width: 700px) { .fr-head nav { display: none; } }
+
+.fr-head-in { max-width: 82rem; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+/* illustration blends into the page like the mockup */
+.fr-hero { position: relative; }
+.fr-hero::before { content: ""; position: absolute; inset: -2rem 0 0 0; background: radial-gradient(ellipse 38% 62% at 74% 42%, rgba(9,58,42,.85), rgba(5,6,5,0) 72%); pointer-events: none; z-index: 0; }
+.fr-hero > * { position: relative; z-index: 1; }
+.fr-hero-art img { -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 48%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 72% 72% at 50% 48%, #000 70%, transparent 100%); mix-blend-mode: lighten; }
+@media (max-width: 899px) { .fr-hero::before { background: radial-gradient(ellipse 80% 30% at 50% 52%, rgba(9,58,42,.8), rgba(5,6,5,0) 72%); } }
