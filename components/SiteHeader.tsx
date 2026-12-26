@@ -60,6 +60,23 @@ export default function SiteHeader() {
   const isCurrent = (href: string) =>
     pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
+  if (pathname.startsWith("/free-review")) {
+    return (
+      <header className="fr-head">
+        <Link href="/" aria-label="Nathan Okoye home">
+          <Image src="/images/logo.png" alt="Nathan Okoye" width={320} height={400} priority />
+        </Link>
+        <nav aria-label="Primary">
+          <Link href="/about">About</Link>
+          <Link href="/writing">Writing</Link>
+          <Link href="/speaking">Speaking</Link>
+          <Link href="/free-review" aria-current="page">Free review</Link>
+        </nav>
+        <a className="fr-pillbtn" href="https://www.arivio.io/book/nate">Book free call</a>
+      </header>
+    );
+  }
+
   if (pathname.startsWith("/linkedincoach")) {
     return (
       <header className="lc-head">
