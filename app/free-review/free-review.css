@@ -88,14 +88,14 @@ body:has(.fr) .site-footer { display: none; }
 .fr-head-in { max-width: 82rem; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 
 /* big illustration behind the whole hero */
-.fr-herobg { background: #050605 url('/images/free-review-bg-desktop.jpg') center top / cover no-repeat; width: 100%; min-height: min(52vw, 58rem); display: flex; align-items: center; margin-top: -2rem; }
+.fr-herobg { background: #050605 url('/images/free-review-bg-desktop-v2.jpg') center top / cover no-repeat; width: 100%; min-height: min(52vw, 58rem); display: flex; align-items: center; margin-top: -2rem; }
 .fr-herobg .fr-hero { display: block; width: 100%; margin: 0 auto; max-width: 82rem; min-height: 0; padding-top: 3rem; padding-bottom: 2rem; }
 .fr-herobg .fr-hero-text { max-width: 44rem; }
 .fr-caption { display: grid; gap: .2rem; margin-top: 1.6rem; max-width: 26rem; }
 .fr-caption strong { font-size: 1.2rem; }
 .fr-caption span { color: var(--cin-cream-dim); line-height: 1.4; }
 @media (max-width: 899px) {
-  .fr-herobg { background: #050605 url('/images/free-review-bg-phone.jpg') center top / 100% auto no-repeat; min-height: 0; display: block; margin-top: 0; }
+  .fr-herobg { background: #050605 url('/images/free-review-bg-phone-v2.jpg') center top / 100% auto no-repeat; min-height: 0; display: block; margin-top: 0; }
   .fr-herobg .fr-hero { padding-top: calc(80vw + 1rem); }
   .fr-hero-text { display: block; }
 }
