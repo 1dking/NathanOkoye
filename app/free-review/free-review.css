@@ -87,9 +87,15 @@ body:has(.fr) .site-footer { display: none; }
 
 .fr-head-in { max-width: 82rem; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 
-/* illustration blends into the page like the mockup */
-.fr-hero { position: relative; }
-.fr-hero::before { content: ""; position: absolute; inset: -2rem 0 0 0; background: radial-gradient(ellipse 38% 62% at 74% 42%, rgba(9,58,42,.85), rgba(5,6,5,0) 72%); pointer-events: none; z-index: 0; }
-.fr-hero > * { position: relative; z-index: 1; }
-.fr-hero-art img { -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 48%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 72% 72% at 50% 48%, #000 70%, transparent 100%); mix-blend-mode: lighten; }
-@media (max-width: 899px) { .fr-hero::before { background: radial-gradient(ellipse 80% 30% at 50% 52%, rgba(9,58,42,.8), rgba(5,6,5,0) 72%); } }
+/* big illustration behind the whole hero */
+.fr-herobg { background: #050605 url('/images/free-review-bg-desktop.jpg') center top / cover no-repeat; width: 100%; min-height: min(52vw, 58rem); display: flex; align-items: center; margin-top: -2rem; }
+.fr-herobg .fr-hero { display: block; width: 100%; margin: 0 auto; max-width: 82rem; min-height: 0; padding-top: 3rem; padding-bottom: 2rem; }
+.fr-herobg .fr-hero-text { max-width: 44rem; }
+.fr-caption { display: grid; gap: .2rem; margin-top: 1.6rem; max-width: 26rem; }
+.fr-caption strong { font-size: 1.2rem; }
+.fr-caption span { color: var(--cin-cream-dim); line-height: 1.4; }
+@media (max-width: 899px) {
+  .fr-herobg { background: #050605 url('/images/free-review-bg-phone.jpg') center top / 100% auto no-repeat; min-height: 0; display: block; margin-top: 0; }
+  .fr-herobg .fr-hero { padding-top: 21rem; }
+  .fr-hero-text { display: block; }
+}

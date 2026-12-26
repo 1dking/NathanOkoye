@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import "./free-review.css";
 
 const BOOK_URL = "https://www.arivio.io/book/nate";
@@ -96,38 +95,31 @@ function BookButton({ className = "" }: { className?: string }) {
 export default function FreeReviewPage() {
   return (
     <div className="fr">
-      <section className="fr-hero">
-        <div className="fr-hero-text">
-          <p className="fr-eyebrow">Free 30-minute review call</p>
-          <h1>
-            <span className="fr-l">Bring me one post,</span> <span className="fr-l">profile or <em>page.</em></span>{" "}
-            <span className="fr-l">Leave with one fix.</span>
-          </h1>
-          <p className="fr-lead">You and I will look at your link together on video or by phone.</p>
-          <div className="fr-cta-row">
-            <BookButton />
-            <span className="fr-step">Step 1 of 2</span>
+      <div className="fr-herobg" role="img" aria-label="Illustration of Nathan Okoye holding a browser card that reads Volunteer shift Saturday 10 am, Sign up in two minutes">
+        <section className="fr-hero">
+          <div className="fr-hero-text">
+            <p className="fr-eyebrow">Free 30-minute review call</p>
+            <h1>
+              <span className="fr-l">Bring me one post,</span> <span className="fr-l">profile or <em>page.</em></span>{" "}
+              <span className="fr-l">Leave with one fix.</span>
+            </h1>
+            <p className="fr-lead">You and I will look at your link together on video or by phone.</p>
+            <div className="fr-cta-row">
+              <BookButton />
+              <span className="fr-step">Step 1 of 2</span>
+            </div>
+            <p className="fr-strong">Prefer a quiet phone call? Pick a phone time on the next page.</p>
+            <p className="fr-dim">
+              You will land on my calendar. Pick a time, you get a Google Meet link and a confirmation email.
+            </p>
+            <p className="fr-hours">Mondays to Thursdays, 9 to 5 and 5 to 9 in the evening, Toronto time.</p>
           </div>
-          <p className="fr-strong">Prefer a quiet phone call? Pick a phone time on the next page.</p>
-          <p className="fr-dim">
-            You will land on my calendar. Pick a time, you get a Google Meet link and a confirmation email.
-          </p>
-          <p className="fr-hours">Mondays to Thursdays, 9 to 5 and 5 to 9 in the evening, Toronto time.</p>
-        </div>
-        <figure className="fr-hero-art">
-          <Image
-            src="/images/free-review-nate.png"
-            alt="Illustration of Nathan Okoye holding a browser card that reads Volunteer shift Saturday 10 am, Sign up in two minutes"
-            width={1040}
-            height={885}
-            priority
-          />
-          <figcaption>
+          <p className="fr-caption">
             <strong>Nathan Okoye</strong>
             <span>I teach business owners and nonprofit teams how to get more out of LinkedIn</span>
-          </figcaption>
-        </figure>
-      </section>
+          </p>
+        </section>
+      </div>
 
       <div className="fr-strip">
         <p>
