@@ -96,6 +96,6 @@ body:has(.fr) .site-footer { display: none; }
 .fr-caption span { color: var(--cin-cream-dim); line-height: 1.4; }
 @media (max-width: 899px) {
   .fr-herobg { background: #050605 url('/images/free-review-bg-phone.jpg') center top / 100% auto no-repeat; min-height: 0; display: block; margin-top: 0; }
-  .fr-herobg .fr-hero { padding-top: 21rem; }
+  .fr-herobg .fr-hero { padding-top: calc(80vw + 1rem); }
   .fr-hero-text { display: block; }
 }
