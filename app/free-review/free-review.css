@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
+.fr { background: var(--cin-ink); color: var(--cin-cream); min-height: 100svh; font-family: 'Figtree', var(--cin-sans); padding-top: 6.5rem; }
+.fr * { box-sizing: border-box; }
+.fr h1, .fr h2, .fr h3 { font-family: var(--cin-display); font-weight: 400; text-transform: uppercase; margin: 0; line-height: 1.02; letter-spacing: .01em; text-wrap: balance; }
+.fr :where(p) { margin: 0; }
+.fr a { color: var(--cin-cream); }
+.fr-eyebrow { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: var(--cin-emerald-bright); font-weight: 700; }
+.fr-hero, .fr-sec, .fr-final, .fr-foot, .fr-strip { max-width: 82rem; margin-left: auto; margin-right: auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+.fr-hero { display: grid; gap: 2rem; grid-template-columns: 1fr; padding-top: 2rem; padding-bottom: 3rem; align-items: center; }
+@media (min-width: 900px) { .fr-hero { grid-template-columns: 1.15fr .85fr; gap: 3rem; } }
+.fr-hero h1 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); margin-top: 1.2rem; }
+@media (min-width: 900px) { .fr-l { display: block; } }
+.fr-hero h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 2px var(--cin-cream); }
+.fr-lead { font-size: 1.35rem; margin-top: 2.2rem; line-height: 1.5; }
+.fr-cta-row { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.9rem; }
+.fr-btn { display: inline-flex; gap: 1.2rem; align-items: center; justify-content: center; background: var(--cin-emerald-bright); color: var(--cin-ink) !important; font-weight: 700; font-size: 1.2rem; padding: 1.15rem 1.6rem; text-decoration: none; border: 0; }
+.fr-btn:hover { background: var(--cin-emerald); }
+.fr-step { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--cin-emerald-bright); }
+.fr-step--c { text-align: center; margin-bottom: 1rem; }
+.fr-strong { font-weight: 700; font-size: 1.1rem; margin-top: 1.1rem; }
+.fr-dim { color: var(--cin-cream-dim); margin-top: .6rem; font-size: 1.05rem; line-height: 1.5; max-width: 34rem; }
+.fr-hours { margin-top: .9rem; font-size: 1.1rem; }
+.fr-hero-art { margin: 0; text-align: center; }
+.fr-hero-art img { width: 100%; max-width: 30rem; height: auto; }
+.fr-hero-art figcaption { margin-top: 1rem; display: grid; gap: .2rem; }
+.fr-hero-art figcaption strong { font-size: 1.3rem; }
+.fr-hero-art figcaption span { color: var(--cin-cream-dim); max-width: 24rem; margin: 0 auto; line-height: 1.4; }
+.fr-strip { max-width: none; background: rgba(16,185,129,.09); border-top: 1px solid rgba(242,237,224,.12); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; padding-top: 2rem; padding-bottom: 2rem; }
+.fr-strip p { font-size: 1.45rem; }
+.fr-strip strong { color: var(--cin-emerald-bright); }
+.fr-strip span { color: var(--cin-cream-dim); }
+.fr-sec { padding-top: 4.5rem; padding-bottom: 1rem; }
+.fr-sec h2 { font-size: clamp(2.4rem, 6vw, 4rem); margin-top: .7rem; }
+.fr-cards { display: grid; gap: 1.25rem; margin-top: 2rem; grid-template-columns: 1fr; }
+@media (min-width: 800px) { .fr-cards { grid-template-columns: repeat(3, 1fr); } }
+.fr-card { border: 1px solid rgba(242,237,224,.16); background: rgba(242,237,224,.03); padding: 1.5rem; }
+.fr-card h3 { font-size: 1.9rem; margin-top: .6rem; }
+.fr-label { font-size: .78rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 700; color: var(--cin-cream-dim); margin-top: 1.3rem; }
+.fr-label--g { color: var(--cin-emerald-bright); }
+.fr-text { font-size: 1.15rem; line-height: 1.45; margin-top: .6rem; min-height: 4.4rem; }
+.fr-card hr { border: 0; border-top: 1px solid rgba(242,237,224,.14); margin: 1.2rem 0 0; }
+.fr-hl { background: rgba(52,211,153,.22); color: var(--cin-emerald-bright); padding: 0 .2rem; }
+.fr-hl--link { text-decoration: underline; }
+.fr-pill { display: inline-block; border: 1px solid rgba(242,237,224,.45); border-radius: 999px; padding: .15rem .7rem; font-weight: 700; font-size: .95rem; }
+.fr-after-row { display: flex; gap: .8rem; align-items: flex-start; }
+.fr-two { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 900px) { .fr-two { grid-template-columns: 1fr 1.6fr; gap: 3rem; } }
+.fr-steps { list-style: none; margin: 0; padding: 0; }
+.fr-steps li { display: flex; gap: 1.2rem; padding: 1.4rem 0; border-bottom: 1px solid rgba(242,237,224,.14); }
+.fr-steps li:first-child { padding-top: 0; }
+.fr-n { font-family: var(--cin-display); font-size: 2.2rem; color: var(--cin-emerald-bright); line-height: 1; min-width: 3rem; }
+.fr-steps h3, .fr-faq h3 { font-family: 'Figtree', var(--cin-sans); text-transform: none; font-weight: 700; font-size: 1.5rem; letter-spacing: 0; line-height: 1.2; }
+.fr-steps p, .fr-faq p { color: rgba(242,237,224,.78); font-size: 1.15rem; line-height: 1.5; margin-top: .5rem; }
+.fr-faq > div { padding: 1.3rem 0; border-bottom: 1px solid rgba(242,237,224,.14); }
+.fr-faq > div:first-child { padding-top: 0; }
+.fr-final { text-align: center; padding-top: 5rem; padding-bottom: 5rem; display: flex; flex-direction: column; align-items: center; background: radial-gradient(ellipse 60% 60% at 50% 100%, rgba(16,185,129,.18), transparent 70%); max-width: none; }
+.fr-final .fr-sub { margin-top: .5rem; }
+.fr-final .fr-dim { text-align: center; }
+.fr-final .fr-strong { margin-top: 1.3rem; }
+.fr-foot { max-width: none; border-top: 1px solid rgba(242,237,224,.14); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1.6rem; padding-bottom: 2rem; color: var(--cin-cream-dim); }
+.fr-foot a { color: var(--cin-cream); }
+@media (max-width: 899px) {
+  .fr-hero-text { display: contents; }
+  .fr-hero { display: flex; flex-direction: column; gap: 0; align-items: stretch; padding-top: 1rem; }
+  .fr-hero .fr-eyebrow { order: 1; }
+  .fr-hero h1 { order: 2; margin-top: 1rem; }
+  .fr-hero .fr-lead { order: 3; margin-top: 1.2rem; }
+  .fr-hero-art { order: 4; margin-top: 1.5rem; }
+  .fr-hero .fr-cta-row { order: 5; margin-top: 1.4rem; }
+  .fr-hero .fr-strong { order: 6; }
+  .fr-hero .fr-dim { order: 7; }
+  .fr-hero .fr-hours { order: 8; }
+  .fr-btn { width: 100%; font-size: 1.1rem; }
+  .fr-cards { display: flex; flex-direction: column; }
+  .fr-strip { flex-direction: column; }
+  .fr-sec { padding-top: 3.2rem; }
+}
+/* page chrome */
+body:has(.fr) .site-footer { display: none; }
+.fr-head { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(5,6,5,.88); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(242,237,224,.12); font-family: 'Figtree', var(--cin-sans); }
+.fr-head nav { display: flex; gap: 1.8rem; }
+.fr-head nav a { color: var(--cin-cream); text-decoration: none; font-weight: 600; font-size: 1.05rem; }
+.fr-head nav a[aria-current="page"] { color: var(--cin-emerald-bright); border-bottom: 2px solid var(--cin-emerald-bright); }
+.fr-head .fr-pillbtn { background: var(--cin-emerald-bright); color: var(--cin-ink); font-weight: 700; border-radius: 999px; padding: .7rem 1.3rem; text-decoration: none; white-space: nowrap; }
+.fr-head img { width: 52px; height: auto; display: block; }
+@media (max-width: 700px) { .fr-head nav { display: none; } }
+
+.fr-head-in { max-width: 82rem; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+/* big illustration behind the whole hero */
+.fr-herobg { background: #050605 url('/images/free-review-bg-desktop.jpg') center top / cover no-repeat; width: 100%; min-height: min(52vw, 58rem); display: flex; align-items: center; margin-top: -2rem; }
+.fr-herobg .fr-hero { display: block; width: 100%; margin: 0 auto; max-width: 82rem; min-height: 0; padding-top: 3rem; padding-bottom: 2rem; }
+.fr-herobg .fr-hero-text { max-width: 44rem; }
+.fr-caption { display: grid; gap: .2rem; margin-top: 1.6rem; max-width: 26rem; }
+.fr-caption strong { font-size: 1.2rem; }
+.fr-caption span { color: var(--cin-cream-dim); line-height: 1.4; }
+@media (max-width: 899px) {
+  .fr-herobg { background: #050605 url('/images/free-review-bg-phone.jpg') center top / 100% auto no-repeat; min-height: 0; display: block; margin-top: 0; }
+  .fr-herobg .fr-hero { padding-top: 21rem; }
+  .fr-hero-text { display: block; }
+}
